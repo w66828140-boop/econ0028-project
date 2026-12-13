@@ -73,7 +73,12 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 <svg id="level" role="img" aria-label="Log output per worker before and after reform"></svg>
 <div class="values" id="levels"></div></div>
 </div>
-<div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across either chart or use the slider.</small></div>
+<div style="border-top:1px solid #dbe3ec;margin:18px 0;padding-top:16px">
+<div class="row"><h3>Level gain over time</h3><strong id="gapValue"></strong></div>
+<small>GDP per worker above the no-closure baseline (%). Growth responds immediately, while the level gain builds over time.</small>
+<svg id="gap" role="img" aria-label="Percentage increase in GDP per worker relative to the baseline"></svg>
+</div>
+<div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across any chart or use the slider.</small></div>
 <input type="range" id="year" min="-50" max="500" value="100">
 <small>Both paths share the same pre-reform trend. At year 0, growth is shown just after adoption. At this scale the level paths can overlap.</small>
 <div class="pair metrics" aria-live="polite">
@@ -99,7 +104,7 @@ root.getElementById('jump').onclick=()=>root.getElementById('experiment').focus(
 const $=id=>root.getElementById(id);
 const n=.01, alpha=.33, delta=.05, share=1-alpha;
 const first=-50,last=500, left=58,right=18;
-let paths;
+let paths,fullGain;
 
 // A relative to the no-AI BGP has a closed form. With common saving
 // and research shares, z=(K/K_BGP)^(1-alpha) starts at one and satisfies
@@ -128,6 +133,12 @@ function update(){
  const M=1+b*(.686*.22+.314*.09);
  paths=[simulate(M,d),simulate(M+b*.314*.13*c,d)];
  const [base,reform]=paths;
+ // Hold the gain axis fixed as closure varies, using parity as its upper bound.
+ fullGain=100*Math.expm1(Math.log1p(b*.314*.13/M)/d);
+ base.data.forEach((point,i)=>{
+  point.gap=0;
+  reform.data[i].gap=100*Math.expm1(reform.data[i].level-point.level);
+ });
  $('closure').value=$('c').value+'%';
  $('female').textContent='Female adoption '+(9+13*c).toFixed(2)+'%';
  $('scenario').textContent='Reform · '+$('closure').value+' closure';
@@ -143,14 +154,14 @@ function chart(key){
  if(!w)return;
  const rate=key==='growth';
  const vals=paths.flatMap(p=>p.data.map(v=>v[key]));
- const min=Math.min(...vals), max=Math.max(...vals);
+ const min=Math.min(...vals), max=key==='gap'?Math.max(.04,fullGain):Math.max(...vals);
  const step=Math.max(.001,Math.ceil((max-min)/4*1000)/1000);
  const x=t=>left+(w-left-right)*(t-first)/(last-first);
  const y=v=>205-174*(v-min)/(4*step);
  let html='';
  for(let i=0;i<=4;i++){
   const v=min+i*step,h=y(v);
-  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(rate?3:2)+'</text>';
+  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(rate||key==='gap'?3:2)+'</text>';
  }
  for(const t of (w<350?[0,150,300,500]:w<395?[-50,0,150,300,500]:[-50,0,100,200,300,400,500])){
   html+='<text text-anchor="middle" x="'+x(t)+'" y="224">'+t+'</text>';
@@ -160,6 +171,9 @@ function chart(key){
   const points=paths[i].data.slice();
   if(rate)points.splice(-first,0,{t:0,growth:paths[i].trend});
   const coords=points.map(p=>x(p.t)+','+y(p[key])).join(' ');
+  if(key==='gap' && i===1){
+   html+='<polygon fill="#0875d11a" points="'+coords+' '+x(last)+',205 '+x(first)+',205"/>';
+  }
   html+='<polyline fill="none" stroke-linejoin="round" '+(i?'stroke="#0875d1" stroke-width="3"':'stroke="#162e4c" stroke-width="2" stroke-dasharray="6 4"')+' points="'+coords+'"/>';
  }
  svg.innerHTML=html+'<path class="cursor" stroke="#778899" d="M0 24V205"/>';
@@ -168,16 +182,20 @@ function inspect(){
  const t=+$('year').value;
  $('selected').textContent=t;
  const [a,b]=paths.map(p=>p.data[t-first]);
- for(const key of ['growth','level']){
+ for(const key of ['growth','level','gap']){
   const svg=$(key),marker=svg.querySelector('.cursor');
   if(marker)marker.setAttribute('transform','translate('+(left+(svg.clientWidth-left-right)*(t-first)/(last-first))+',0)');
+  if(key==='gap'){
+   $('gapValue').textContent='Year '+t+' · +'+b.gap.toFixed(3)+'%';
+   continue;
+  }
   const rate=key==='growth',fmt=v=>v.toFixed(5)+(rate?'%':'');
   const diff=rate?b.growth-a.growth:100*Math.expm1(b.level-a.level);
   $(rate?'rates':'levels').innerHTML='<span>Baseline '+fmt(a[key])+'</span><strong>Reform '+fmt(b[key])+'</strong><br>Difference '+diff.toFixed(5)+(rate?' pp':'% in GDP per worker');
  }
 }
-function render(){chart('growth');chart('level');inspect()}
-for(const key of ['growth','level']){
+function render(){chart('growth');chart('level');chart('gap');inspect()}
+for(const key of ['growth','level','gap']){
  const svg=$(key);
  svg.onpointerdown=svg.onpointermove=e=>{
   const r=svg.getBoundingClientRect();
