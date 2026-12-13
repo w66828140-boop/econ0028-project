@@ -69,18 +69,13 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 <div><h3>Growth Rate Effect</h3><small>GDP per worker growth (% per year)</small>
 <svg id="growth" role="img" aria-label="Annual growth before and after reform"></svg>
 <div class="values" id="rates"></div></div>
-<div><h3>Level Effect</h3><small>Log GDP per worker relative to year 0</small>
-<svg id="level" role="img" aria-label="Log output per worker before and after reform"></svg>
-<div class="values" id="levels"></div></div>
-</div>
-<div style="border-top:1px solid #dbe3ec;margin:18px 0;padding-top:16px">
-<div class="row"><h3>Level gain over time</h3><strong id="gapValue"></strong></div>
-<small>GDP per worker above the no-closure baseline (%). Growth responds immediately, while the level gain builds over time.</small>
+<div><h3>Level Gain Over Time</h3><small>GDP per worker above baseline (%)</small>
 <svg id="gap" role="img" aria-label="Percentage increase in GDP per worker relative to the baseline"></svg>
+<strong class="values" id="gapValue"></strong></div>
 </div>
-<div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across any chart or use the slider.</small></div>
+<div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across either chart or use the slider.</small></div>
 <input type="range" id="year" min="-50" max="500" value="100">
-<small>Both paths share the same pre-reform trend. At year 0, growth is shown just after adoption. At this scale the level paths can overlap.</small>
+<small>Both paths share the same pre-reform trend. At year 0, growth is shown just after adoption. The level gain builds gradually.</small>
 <div class="pair metrics" aria-live="polite">
 <div>Change in long-run growth rate<b id="change"></b><small id="bgp"></small></div>
 <div>Permanent gain in GDP per worker<b id="gain"></b><small>Relative to the no-closure baseline</small></div>
@@ -161,7 +156,7 @@ function chart(key){
  let html='';
  for(let i=0;i<=4;i++){
   const v=min+i*step,h=y(v);
-  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(rate||key==='gap'?3:2)+'</text>';
+  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(3)+'</text>';
  }
  for(const t of (w<350?[0,150,300,500]:w<395?[-50,0,150,300,500]:[-50,0,100,200,300,400,500])){
   html+='<text text-anchor="middle" x="'+x(t)+'" y="224">'+t+'</text>';
@@ -182,20 +177,18 @@ function inspect(){
  const t=+$('year').value;
  $('selected').textContent=t;
  const [a,b]=paths.map(p=>p.data[t-first]);
- for(const key of ['growth','level','gap']){
+ for(const key of ['growth','gap']){
   const svg=$(key),marker=svg.querySelector('.cursor');
   if(marker)marker.setAttribute('transform','translate('+(left+(svg.clientWidth-left-right)*(t-first)/(last-first))+',0)');
   if(key==='gap'){
    $('gapValue').textContent='Year '+t+' · +'+b.gap.toFixed(3)+'%';
    continue;
   }
-  const rate=key==='growth',fmt=v=>v.toFixed(5)+(rate?'%':'');
-  const diff=rate?b.growth-a.growth:100*Math.expm1(b.level-a.level);
-  $(rate?'rates':'levels').innerHTML='<span>Baseline '+fmt(a[key])+'</span><strong>Reform '+fmt(b[key])+'</strong><br>Difference '+diff.toFixed(5)+(rate?' pp':'% in GDP per worker');
+  $('rates').innerHTML='<span>Baseline '+a.growth.toFixed(5)+'%</span><strong>Reform '+b.growth.toFixed(5)+'%</strong><br>Difference '+(b.growth-a.growth).toFixed(5)+' pp';
  }
 }
-function render(){chart('growth');chart('level');chart('gap');inspect()}
-for(const key of ['growth','level','gap']){
+function render(){chart('growth');chart('gap');inspect()}
+for(const key of ['growth','gap']){
  const svg=$(key);
  svg.onpointerdown=svg.onpointermove=e=>{
   const r=svg.getBoundingClientRect();
