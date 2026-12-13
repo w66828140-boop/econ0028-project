@@ -97,8 +97,8 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 </div>
 <div class="row">
 <div class="options" role="radiogroup" aria-label="Chart view">
-<label><input type="radio" name="view" id="illustrative"><span>Illustrative view</span></label>
-<label><input type="radio" name="view" id="actual" checked><span>Actual simulation</span></label>
+<label><input type="radio" autocomplete="off" name="view" id="actual" checked><span>Actual simulation</span></label>
+<label><input type="radio" autocomplete="off" name="view" id="illustrative"><span>Illustrative view</span></label>
 </div>
 <div class="options" role="radiogroup" aria-label="Years after reform">
 <label><input type="radio" name="horizon" value="50"><span>50 years</span></label>
@@ -351,7 +351,13 @@ $('defaults').onclick=$('reset').onclick=()=>{
  for(const input of root.querySelectorAll('input[type=range]'))input.value=input.defaultValue;
  update();
 };
-update();
+// Reapply the view after browser history restores form controls.
+function openSimulation(){
+ $('actual').checked=true;
+ update();
+}
+window.addEventListener('pageshow',()=>setTimeout(openSimulation,0));
+openSimulation();
 new ResizeObserver(render).observe($('growth'));
 })();
 </script></div>
