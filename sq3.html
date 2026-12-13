@@ -28,6 +28,15 @@ svg{height:250px}
 .metrics b{color:#075faa}
 blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:italic 22px/1.4 Georgia}
 @media(max-width:760px){.pair{grid-template-columns:1fr;gap:16px}.legend{gap:10px;flex-wrap:wrap}}
+
+.options{display:flex;background:#f3f6fa;border:1px solid #dae3ec;border-radius:10px;padding:3px;max-width:100%}
+.options label{position:relative;cursor:pointer;flex:1 0 auto;display:flex}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.options span{flex:1;text-align:center;padding:9px 12px;border-radius:7px;font-size:13px}
+.options input:checked+span{background:#075faa;color:white}
+.options input:focus-visible+span{outline:2px solid #202833;outline-offset:2px}
+#note{display:block;margin:10px 0}
+@media(max-width:620px){.options{width:100%}.options label{flex:1}.options span{padding:8px 4px}}
 </style>
 <main>
 <header>SQ3 &nbsp; / &nbsp; ECON0028 · GROUP 6<button type="button" id="reset">↺ Reset</button></header>
@@ -47,7 +56,7 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 <p>Holding male adoption a<sub>M</sub> fixed, closing a fraction c ∈ [0, 1] of the gender gap raises the multiplier from M<sub>U</sub> = 1 + β[(1 − q)a<sub>M</sub> + qa<sub>F</sub>] to M<sub>c</sub> = M<sub>U</sub> + βqc(a<sub>M</sub> − a<sub>F</sub>). On the balanced growth path, output per worker is proportional to knowledge. As t → ∞, the permanent percentage gain relative to unequal adoption is</p>
 <div class="eq">G<sub>y</sub><sup>LR</sup>(c) = 100 [(M<sub>c</sub>/M<sub>U</sub>)<sup>1/(1−φ)</sup> − 1]</div>
 <p>Under our illustrative baseline calibration (a<sub>M</sub> = 0.22, a<sub>F</sub> = 0.09, q = 0.314, β = 0.2, φ = 0.5), half closure raises long-run output per worker by <strong>0.79%</strong> and full closure by <strong>1.58%</strong>. All scenarios converge to <strong>2% annual growth</strong> when n = 0.01.</p>
-<p>At full closure, the long-run output gain (1.58%) is approximately twice the initial innovation gain (0.788%). Knowledge accumulates over time, and higher output induces further capital investment.</p>
+<p>The 1.58% gain is an illustrative model projection. It is roughly twice the initial innovation gain (0.788%) and should not be interpreted as an empirical estimate. Knowledge accumulates over time, and higher output induces further capital investment.</p>
 <h2 id="experiment" tabindex="-1"><em>03</em> Interactive experiment</h2>
 <p>Move the slider to raise female adoption from 9% towards the male rate of 22%. Compare growth and output against the same economy with the adoption gap left open.</p>
 </div>
@@ -64,7 +73,18 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 </div>
 <small>β changes the productivity benefit of adoption. φ also changes the balanced growth rate in both economies.</small>
 </div>
-<div class="row"><small id="note"></small><label><input style="width:auto" id="actual" type="checkbox"> Actual simulation scale</label></div>
+<div class="row">
+<div class="options" role="radiogroup" aria-label="Chart view">
+<label><input type="radio" name="view" id="illustrative" checked><span>Illustrative view</span></label>
+<label><input type="radio" name="view" id="actual"><span>Actual simulation</span></label>
+</div>
+<div class="options" role="radiogroup" aria-label="Years after reform">
+<label><input type="radio" name="horizon" value="50"><span>50 years</span></label>
+<label><input type="radio" name="horizon" value="100" checked><span>100 years</span></label>
+<label><input type="radio" name="horizon" value="500"><span>500 years</span></label>
+</div>
+</div>
+<small id="note"></small>
 <div class="pair" style="margin-top:15px">
 <div><h3>A. Growth rate effect</h3><small>GDP per worker growth (% per year)</small>
 <svg id="growth" role="img" aria-label="Annual growth before and after reform"></svg>
@@ -75,7 +95,7 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 </div>
 <div class="legend"><span>Baseline · 0% closure</span><span id="scenario"></span></div>
 <div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across either chart or use the slider.</small></div>
-<input type="range" id="year" min="-50" max="500" value="100">
+<input type="range" id="year" min="-50" max="100" value="100">
 <small>Both paths share the same pre-reform trend. At year 0, growth is shown just after adoption. The level gain builds gradually.</small>
 <div class="pair metrics" aria-live="polite">
 <div>Change in long-run growth rate<b id="change"></b><small id="bgp"></small></div>
@@ -84,6 +104,7 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 </article>
 <blockquote>No permanent growth effect does not mean no permanent economic benefit.</blockquote>
 <p>When AI raises research productivity, closing the gap speeds up idea creation. As knowledge accumulates, diminishing returns gradually remove the extra growth. Both economies return to n/(1 − φ), but the additional knowledge and capital sustain a higher level of output per worker.</p>
+<p>The baseline holds φ fixed across scenarios. If AI changed how strongly existing knowledge contributes to new ideas, it could change φ and hence long-run growth n/(1 − φ). This channel lies outside the baseline model.</p>
 <details><summary>Model assumptions and data</summary>
 <p>Jones (1995), adapted by Group 6. Both economies start on the same balanced growth path without AI. At year zero, baseline adoption rises to 22% for men and 9% for women. The alternative closes a fraction c of that 13 percentage point gap. We use UNESCO’s global female researcher share (31.4%, 2023) as a proxy for q. Adoption rates measure regular coding agent use among quantitative social scientists (Lyttelton et al., 2026a, Fig. 3). The survey may not represent researchers worldwide.</p>
 <p>M(c) = 1 + β[0.686 × 0.22 + 0.314 × (0.09 + 0.13c)]. The permanent gain is 100 × [(M(c)/M(0))<sup>1/(1−φ)</sup> − 1]. Labour grows at 1% per year. Capital’s share is 33%, depreciation 5%, saving 20% and the research share 5%.  These are illustrative model projections.</p>
@@ -99,7 +120,8 @@ root.getElementById('jump').onclick=()=>root.getElementById('experiment').focus(
 
 const $=id=>root.getElementById(id);
 const n=.01, alpha=.33, delta=.05, share=1-alpha;
-const first=-50,last=500, left=58,right=18;
+const first=-50, left=58,right=18;
+let last=100;
 let paths,fullGain;
 
 // A relative to the no-AI BGP has a closed form. With common saving
@@ -125,6 +147,9 @@ function simulate(M,d){
  return {data,trend:100*g,limit:Math.log(M)/d};
 }
 function update(){
+ last=Number(root.querySelector('[name=horizon]:checked').value);
+ $('year').max=last;
+ $('year').value=Math.min(last,Number($('year').value));
  const c=$('c').value/100,b=$('beta').value/100,d=1-$('phi').value/100;
  const M=1+b*(.686*.22+.314*.09);
  paths=[simulate(M,d),simulate(M+b*.314*.13*c,d)];
@@ -149,6 +174,8 @@ function chart(key){
  const svg=$(key),w=svg.clientWidth;
  if(!w)return;
  const rate=key==='growth';
+ const ticks=last===500?(w<350?[0,150,300,500]:[-50,0,150,300,500])
+  :last===100?[-50,0,50,100]:[-50,-25,0,25,50];
  if(!$('actual').checked){
   // Remove the common adoption transition and show the simulated
   // incremental effects against a straight BGP reference.
@@ -164,9 +191,10 @@ function chart(key){
    if(rate)pts.splice(-first,0,x(0)+','+y(0,0));
    html+='<polyline fill="none" stroke="'+(i?'#0875d1':'#78818c')+'" stroke-width="3" stroke-dasharray="'+(i?'none':'6 4')+'" points="'+pts.join(' ')+'"/>';
   }
-  const caption=rate?'Same BGP rate':paths[1].limit>paths[0].limit?'Higher level':'Same level';
+  const caption=rate?'Same long-run rate':paths[1].limit>paths[0].limit?'Higher level':'Same level';
   html+='<text x="'+(w-right)+'" y="'+(rate?184:24)+'" text-anchor="end" style="fill:#075faa">'+caption+'</text>';
-  svg.innerHTML=html+'<text x="'+w/2+'" y="230" text-anchor="middle">Time →</text><path class="cursor" stroke="#b6c0ca" d="M0 32V205"/>';
+  for(const t of ticks)html+='<text x="'+x(t)+'" y="222" text-anchor="middle">'+t+'</text>';
+  svg.innerHTML=html+'<text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text><path class="cursor" stroke="#b6c0ca" d="M0 32V205"/>';
   return;
  }
  const vals=paths.flatMap(p=>p.data.map(v=>v[key]));
@@ -179,7 +207,7 @@ function chart(key){
   const v=min+i*step,h=y(v);
   html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(3)+'</text>';
  }
- for(const t of (w<350?[0,150,300,500]:w<395?[-50,0,150,300,500]:[-50,0,100,200,300,400,500])){
+ for(const t of ticks){
   html+='<text text-anchor="middle" x="'+x(t)+'" y="224">'+t+'</text>';
  }
  html+='<text text-anchor="middle" x="'+x(0)+'" y="16">Reform</text><path stroke="#8795a8" stroke-dasharray="3 3" d="M'+x(0)+' 20V205"/><text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text>';
@@ -205,7 +233,8 @@ function inspect(){
   $('rates').innerHTML='<span>Baseline '+a.growth.toFixed(5)+'%</span><strong>Reform '+b.growth.toFixed(5)+'%</strong><br>Difference '+(b.growth-a.growth).toFixed(5)+' pp';
  }
 }
-$('actual').onchange=render;
+for(const el of root.querySelectorAll('[name=view]'))el.onchange=render;
+for(const el of root.querySelectorAll('[name=horizon]'))el.onchange=update;
 function render(){
  $('note').textContent=$('actual').checked?'Simulated paths. Log output is zero at reform.':'Schematic · common trend simplified and effects magnified. Readouts use simulated values.';
  chart('growth');chart('level');inspect()}
@@ -220,8 +249,9 @@ for(const key of ['growth','level']){
 $('year').oninput=inspect;
 for(const id of ['c','beta','phi'])$(id).oninput=update;
 $('defaults').onclick=$('reset').onclick=()=>{
- $('actual').checked=false;
- for(const input of root.querySelectorAll('input'))input.value=input.defaultValue;
+ for(const radio of root.querySelectorAll('input[type=radio]'))radio.checked=radio.defaultChecked;
+ $('year').max=100;
+ for(const input of root.querySelectorAll('input[type=range]'))input.value=input.defaultValue;
  update();
 };
 update();
