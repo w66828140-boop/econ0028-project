@@ -13,6 +13,21 @@ em{font:600 14px system-ui;color:#0875d1;margin-right:8px}
 .eq{text-align:center;font:clamp(17px,2vw,22px)/1.7 Georgia;color:#202c3a;background:#f8f9fb;border-radius:9px;padding:10px;break-inside:avoid}
 #jump{background:white;border:1px solid #a6c8e4;color:#075faa;padding:11px 18px}#jump:hover{background:#eef7ff}
 @media print{#jump,#reset{display:none}article{break-inside:avoid}h2{break-after:avoid}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.controls{border-block:1px solid #dbe3ec;padding:14px 0;margin:12px 0}
+.controls label,.legend,.values{font-size:13px}
+.legend{display:flex;justify-content:center;gap:20px;margin:18px 0}
+.legend span:before{content:"";display:inline-block;width:26px;border-top:3px dashed #162e4c;margin:0 7px 4px 0}
+.legend span+span:before{border-top:3px solid #0875d1}
+h3{font:normal 23px Georgia;margin:0 0 4px}
+svg{height:250px}
+.values{font-variant-numeric:tabular-nums;line-height:1.8}
+.values span{display:inline-block;margin-right:12px}
+.metrics{background:#f5f8fc;padding:16px;text-align:center;margin:15px 0;border-radius:9px}
+.metrics b{color:#075faa}
+blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:italic 22px/1.4 Georgia}
+@media(max-width:760px){.pair{grid-template-columns:1fr;gap:16px}.legend{gap:10px;flex-wrap:wrap}}
 </style>
 <main>
 <header>SQ3 &nbsp; / &nbsp; ECON0028 · GROUP 6<button type="button" id="reset">↺ Reset</button></header>
@@ -34,21 +49,41 @@ em{font:600 14px system-ui;color:#0875d1;margin-right:8px}
 <p>Under our illustrative baseline calibration (a<sub>M</sub> = 0.22, a<sub>F</sub> = 0.09, q = 0.314, β = 0.2, φ = 0.5), half closure raises long-run output per worker by <strong>0.79%</strong> and full closure by <strong>1.58%</strong>. All scenarios converge to <strong>2% annual growth</strong> when n = 0.01.</p>
 <p>At full closure, the long-run output gain (1.58%) is approximately twice the initial innovation gain (0.788%). Knowledge accumulates over time, and higher output induces further capital investment.</p>
 <h2 id="experiment" tabindex="-1"><em>03</em> Interactive experiment</h2>
-<p>Move the slider to raise female adoption from 9% towards the male rate of 22%. Watch how the paths separate after reform and gradually become parallel.</p>
+<p>Move the slider to raise female adoption from 9% towards the male rate of 22%. Compare growth and output against the same economy with the adoption gap left open.</p>
 </div>
 <article>
 <div class="row"><label for="c">Share of the adoption gap closed</label><output id="closure"></output></div>
 <input type="range" id="c" value="100">
 <div class="row"><small>0% · No change</small><strong id="female"></strong><small>100% · Parity</small></div>
-<div class="row" style="margin-top:20px"><strong>Long-run level effect</strong></div>
-<svg style="height:clamp(340px,45vw,460px);cursor:default;touch-action:auto" id="plot" role="img" aria-label="Log GDP per worker paths diverge after reform and become parallel"></svg>
-<small>Illustrative paths. The common growth trend is compressed and the gaps are magnified. Percentages below show modelled long-run gains.</small>
-<nav id="cases" aria-label="Compare closure scenarios"></nav>
-<p id="result" aria-live="polite" style="margin-bottom:0"></p>
+
+<div class="controls">
+<div class="row"><strong>Structural parameters · both scenarios</strong><button type="button" id="defaults">Reset experiment</button></div>
+<div class="pair">
+<label>AI productivity premium β · <strong id="premium"></strong><input id="beta" type="range" max="50" value="20"></label>
+<label>Knowledge elasticity φ · <strong id="elastic"></strong><input id="phi" type="range" max="80" value="50"></label>
+</div>
+<small>β changes the productivity benefit of adoption. φ also changes the balanced growth rate in both economies.</small>
+</div>
+<div class="legend"><span>Baseline · 0% closure</span><span id="scenario"></span></div>
+<div class="pair">
+<div><h3>Growth Rate Effect</h3><small>GDP per worker growth (% per year)</small>
+<svg id="growth" role="img" aria-label="Annual growth before and after reform"></svg>
+<div class="values" id="rates"></div></div>
+<div><h3>Level Effect</h3><small>Log GDP per worker relative to year 0</small>
+<svg id="level" role="img" aria-label="Log output per worker before and after reform"></svg>
+<div class="values" id="levels"></div></div>
+</div>
+<div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across either chart or use the slider.</small></div>
+<input type="range" id="year" min="-50" max="500" value="100">
+<small>Both paths share the same pre-reform trend. At year 0, growth is shown just after adoption. At this scale the level paths can overlap.</small>
+<div class="pair metrics" aria-live="polite">
+<div>Change in long-run growth rate<b id="change"></b><small id="bgp"></small></div>
+<div>Permanent gain in GDP per worker<b id="gain"></b><small>Relative to the no-closure baseline</small></div>
+</div>
 </article>
-<details><summary>Model assumptions &amp; sensitivity</summary>
-<label>AI productivity premium β · <span id="premium"></span><input id="beta" type="range" max="50" value="20"></label>
-<label>Knowledge elasticity φ · <span id="elastic"></span><input id="phi" type="range" max="80" value="50"></label>
+<blockquote>No permanent growth effect does not mean no permanent economic benefit.</blockquote>
+<p>When AI raises research productivity, closing the gap speeds up idea creation. As knowledge accumulates, diminishing returns gradually remove the extra growth. Both economies return to n/(1 − φ), but the additional knowledge and capital sustain a higher level of output per worker.</p>
+<details><summary>Model assumptions and data</summary>
 <p>Jones (1995), adapted by Group 6. Both economies start on the same balanced growth path without AI. At year zero, baseline adoption rises to 22% for men and 9% for women. The alternative closes a fraction c of that 13 percentage point gap. We use UNESCO’s global female researcher share (31.4%, 2023) as a proxy for q. Adoption rates measure regular coding agent use among quantitative social scientists (Lyttelton et al., 2026a, Fig. 3). The survey may not represent researchers worldwide.</p>
 <p>M(c) = 1 + β[0.686 × 0.22 + 0.314 × (0.09 + 0.13c)]. The permanent gain is 100 × [(M(c)/M(0))<sup>1/(1−φ)</sup> − 1]. Labour grows at 1% per year. Capital’s share is 33%, depreciation 5%, saving 20% and the research share 5%.  These are illustrative model projections.</p>
 </details>
@@ -61,78 +96,103 @@ const root=host.attachShadow({mode:'open'});
 root.append(host.querySelector('template').content.cloneNode(true));
 root.getElementById('jump').onclick=()=>root.getElementById('experiment').focus();
 
-const $=id=>root.getElementById(id), plot=$('plot'),blue='#0875d1',navy='#1b355a';
-const cases=[0,25,50,75,100];
-const pct=v=>v.toFixed(3)+'%';
-function selectClosure(i){
- $('c').value=i;
- draw();
+const $=id=>root.getElementById(id);
+const n=.01, alpha=.33, delta=.05, share=1-alpha;
+const first=-50,last=500, left=58,right=18;
+let paths;
+
+// A relative to the no-AI BGP has a closed form. With common saving
+// and research shares, z=(K/K_BGP)^(1-alpha) starts at one and satisfies
+// z'=(1-alpha)(delta+n+g)[(A/A_BGP)^(1-alpha)-z].
+function simulate(M,d){
+ const g=n/d, speed=share*(delta+n+g);
+ const logA=t=>Math.log1p((M-1)*(-Math.expm1(-n*t)))/d;
+ const dz=(t,z)=>speed*(Math.exp(share*logA(t))-z);
+ let z=1;
+ const data=[];
+ for(let t=first;t<0;t++) data.push({t,level:g*t,growth:100*g});
+ // Integrate capital by RK4. Differentiate the same log output
+ // analytically, retaining the right-hand derivative at reform.
+ for(let t=0;t<=last;t++){
+  const a=logA(t);
+  const da=g*(M-1)*Math.exp(-n*t-d*a);
+  data.push({t,level:g*t+share*a+alpha/share*Math.log(z),
+   growth:100*(g+share*da+alpha/share*dz(t,z)/z)});
+  const k1=dz(t,z),k2=dz(t+.5,z+k1/2),k3=dz(t+.5,z+k2/2),k4=dz(t+1,z+k3);
+  z+=(k1+2*k2+2*k3+k4)/6;
+ }
+ return {data,trend:100*g,limit:Math.log(M)/d};
 }
-for(const i of cases){
- const btn=document.createElement('button');btn.type='button';
- btn.onclick=()=>selectClosure(i);
- $('cases').append(btn);
-}
-function draw(){
- const c=+$('c').value,b=$('beta').value/100,d=1-$('phi').value/100;
- const base=1+b*(.686*.22+.314*.09);
- const gain=i=>100*Math.expm1(Math.log1p(b*.314*.13*i/100/base)/d);
- $('closure').value=c+'%';
- $('female').textContent='Female adoption '+(9+.13*c).toFixed(2)+'%';
+function update(){
+ const c=$('c').value/100,b=$('beta').value/100,d=1-$('phi').value/100;
+ const M=1+b*(.686*.22+.314*.09);
+ paths=[simulate(M,d),simulate(M+b*.314*.13*c,d)];
+ const [base,reform]=paths;
+ $('closure').value=$('c').value+'%';
+ $('female').textContent='Female adoption '+(9+13*c).toFixed(2)+'%';
+ $('scenario').textContent='Reform · '+$('closure').value+' closure';
  $('premium').textContent=$('beta').value+'%';
  $('elastic').textContent=(1-d).toFixed(2);
- $('result').innerHTML='Closing <strong>'+c+'%</strong> of the gap gives a permanent GDP per worker gain of <strong>'+pct(gain(c))+'</strong> relative to no closure. Long-run growth remains '+(1/d).toFixed(2)+'% per year across all scenarios.';
- cases.forEach((i,j)=>{
-  const btn=$('cases').children[j];
-  btn.setAttribute('aria-pressed',i===c);
-  btn.innerHTML=i+'%<span>'+pct(gain(i))+'</span>';
- });
- const w=plot.clientWidth,H=plot.clientHeight,L=33,R=w-22,F=L+.255*(R-L),B=H-36;
- const color=i=>i?blue:navy;
- const text=(x,y,t,col=navy,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font-weight:600">${t}</text>`;
- const line=(path,stroke,width=1,dash='')=>`<path d="${path}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`;
- // Relative log output from the common pre-adoption balanced growth path.
- // Integrate z=(K/K_noAI)^(1-alpha) using half-year midpoint forcing.
- function path(i){
-  const m=base+b*.314*.13*i/100;
-  const a=t=>Math.log1p((m-1)*(-Math.expm1(-.01*t)))/d;
-  let z=1,values=[0];
-  const step=-Math.expm1(-.5*.67*(.06+.01/d));
-  for(let k=1;k<=1200;k++){
-   z+=step*(Math.exp(.67*a(k/2-.25))-z);
-   if(k%6===0)values.push(.67*a(k/2)+.33/.67*Math.log(z));
-  }
-  return values;
- }
- const basePath=path(0),scale=Math.log1p(gain(100)/100)||1;
- const start=B*.77,end=B*.54;
- let svg=line(`M${L} 12V${B}H${w-6}`,navy,1.4)+line(`M${F} 42V${B}`,navy,1,'5 4')+text(F,32,'Reform')
- +`<text transform="translate(15 ${H/2}) rotate(-90)" text-anchor="middle">ln(GDP per worker)</text>`
- +text(w/2,B+24,'Time →')+line(`M${L} ${B*.9}L${F} ${start}`,navy,2.8);
- const shown=c&&b?[0,c]:[0];
- for(const i of shown){
-  const v=path(i),col=color(i);
-  const points=v.map((val,k)=>{
-   const t=k/200;
-   const y=start-(start-end)*t-B*.05*(basePath[k]/(basePath[200]||1)-t)-B*.37*(val-basePath[k])/scale;
-   return [F+(R-F)*t,y];
-  });
-  const y=points[200][1];
-  svg+=line('M'+points.join(' L'),col,i===c?3.6:2.1);
-  if(i===0)svg+=text(R-5,y+18, b && c ? "Baseline" : "No gain",navy,"end");
-  else
-   svg+=text(R-5,y-7,w<480?i+'%':i+'% closure',col,'end');
-  
-  if(i===c&&b&&c)svg+=line(`M${R+4} ${y}h6V${end}h-6`,col,1.6);
- }
- plot.innerHTML=svg+text(R,B*.78,'Same long-run growth rate',navy,'end')+
- text(R,B*.87,'Level gain +'+pct(gain(c)),color(c),'end');
- $('closure').style.color=color(c);
+ $('change').textContent=(reform.trend-base.trend).toFixed(2)+' pp';
+ $('bgp').textContent='Both converge to '+base.trend.toFixed(3)+'% per year';
+ $('gain').textContent=(100*Math.expm1(reform.limit-base.limit)).toFixed(3)+'%';
+ render();
 }
-$('reset').onclick=()=>{root.querySelectorAll('input[type=range]').forEach(el=>el.value=el.defaultValue);draw()};
-for(const el of root.querySelectorAll('input'))el.oninput=draw;
-new ResizeObserver(draw).observe(plot);
-draw();
+function chart(key){
+ const svg=$(key),w=svg.clientWidth;
+ if(!w)return;
+ const rate=key==='growth';
+ const vals=paths.flatMap(p=>p.data.map(v=>v[key]));
+ const min=Math.min(...vals), max=Math.max(...vals);
+ const step=Math.max(.001,Math.ceil((max-min)/4*1000)/1000);
+ const x=t=>left+(w-left-right)*(t-first)/(last-first);
+ const y=v=>205-174*(v-min)/(4*step);
+ let html='';
+ for(let i=0;i<=4;i++){
+  const v=min+i*step,h=y(v);
+  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(rate?3:2)+'</text>';
+ }
+ for(const t of (w<350?[0,150,300,500]:w<395?[-50,0,150,300,500]:[-50,0,100,200,300,400,500])){
+  html+='<text text-anchor="middle" x="'+x(t)+'" y="224">'+t+'</text>';
+ }
+ html+='<text text-anchor="middle" x="'+x(0)+'" y="16">Reform</text><path stroke="#8795a8" stroke-dasharray="3 3" d="M'+x(0)+' 20V205"/><text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text>';
+ for(const i of [1,0]){
+  const points=paths[i].data.slice();
+  if(rate)points.splice(-first,0,{t:0,growth:paths[i].trend});
+  const coords=points.map(p=>x(p.t)+','+y(p[key])).join(' ');
+  html+='<polyline fill="none" stroke-linejoin="round" '+(i?'stroke="#0875d1" stroke-width="3"':'stroke="#162e4c" stroke-width="2" stroke-dasharray="6 4"')+' points="'+coords+'"/>';
+ }
+ svg.innerHTML=html+'<path class="cursor" stroke="#778899" d="M0 24V205"/>';
+}
+function inspect(){
+ const t=+$('year').value;
+ $('selected').textContent=t;
+ const [a,b]=paths.map(p=>p.data[t-first]);
+ for(const key of ['growth','level']){
+  const svg=$(key),marker=svg.querySelector('.cursor');
+  if(marker)marker.setAttribute('transform','translate('+(left+(svg.clientWidth-left-right)*(t-first)/(last-first))+',0)');
+  const rate=key==='growth',fmt=v=>v.toFixed(5)+(rate?'%':'');
+  const diff=rate?b.growth-a.growth:100*Math.expm1(b.level-a.level);
+  $(rate?'rates':'levels').innerHTML='<span>Baseline '+fmt(a[key])+'</span><strong>Reform '+fmt(b[key])+'</strong><br>Difference '+diff.toFixed(5)+(rate?' pp':'% in GDP per worker');
+ }
+}
+function render(){chart('growth');chart('level');inspect()}
+for(const key of ['growth','level']){
+ const svg=$(key);
+ svg.onpointerdown=svg.onpointermove=e=>{
+  const r=svg.getBoundingClientRect();
+  $('year').value=Math.round(first+(last-first)*(e.clientX-r.left-left)/(r.width-left-right));
+  inspect();
+ };
+}
+$('year').oninput=inspect;
+for(const id of ['c','beta','phi'])$(id).oninput=update;
+$('defaults').onclick=$('reset').onclick=()=>{
+ for(const input of root.querySelectorAll('input'))input.value=input.defaultValue;
+ update();
+};
+update();
+new ResizeObserver(render).observe($('growth'));
 })();
 </script></div>
 <!-- SQ3 END -->
