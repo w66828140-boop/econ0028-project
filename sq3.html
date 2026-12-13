@@ -18,7 +18,7 @@ em{font:600 14px system-ui;color:#0875d1;margin-right:8px}
 .controls{border-block:1px solid #dbe3ec;padding:14px 0;margin:12px 0}
 .controls label,.legend,.values{font-size:13px}
 .legend{display:flex;justify-content:center;gap:20px;margin:18px 0}
-.legend span:before{content:"";display:inline-block;width:26px;border-top:3px dashed #162e4c;margin:0 7px 4px 0}
+.legend span:before{content:"";display:inline-block;width:26px;border-top:3px dashed #78818c;margin:0 7px 4px 0}
 .legend span+span:before{border-top:3px solid #0875d1}
 h3{font:normal 23px Georgia;margin:0 0 4px}
 svg{height:250px}
@@ -64,15 +64,16 @@ blockquote{margin:24px 0;padding-left:18px;border-left:3px solid #0875d1;font:it
 </div>
 <small>β changes the productivity benefit of adoption. φ also changes the balanced growth rate in both economies.</small>
 </div>
-<div class="legend"><span>Baseline · 0% closure</span><span id="scenario"></span></div>
-<div class="pair">
-<div><h3>Growth Rate Effect</h3><small>GDP per worker growth (% per year)</small>
+<div class="row"><small id="note"></small><label><input style="width:auto" id="actual" type="checkbox"> Actual simulation scale</label></div>
+<div class="pair" style="margin-top:15px">
+<div><h3>A. Level effect</h3><small>Log GDP per worker</small>
+<svg id="level" role="img" aria-label="Log GDP per worker over time"></svg>
+<strong class="values" id="gapValue"></strong></div>
+<div><h3>B. Growth rate effect</h3><small>GDP per worker growth (% per year)</small>
 <svg id="growth" role="img" aria-label="Annual growth before and after reform"></svg>
 <div class="values" id="rates"></div></div>
-<div><h3>Level Gain Over Time</h3><small>GDP per worker above baseline (%)</small>
-<svg id="gap" role="img" aria-label="Percentage increase in GDP per worker relative to the baseline"></svg>
-<strong class="values" id="gapValue"></strong></div>
 </div>
+<div class="legend"><span>Baseline · 0% closure</span><span id="scenario"></span></div>
 <div class="row"><label for="year">Inspect year <strong id="selected"></strong></label><small>Move across either chart or use the slider.</small></div>
 <input type="range" id="year" min="-50" max="500" value="100">
 <small>Both paths share the same pre-reform trend. At year 0, growth is shown just after adoption. The level gain builds gradually.</small>
@@ -148,8 +149,28 @@ function chart(key){
  const svg=$(key),w=svg.clientWidth;
  if(!w)return;
  const rate=key==='growth';
+ if(!$('actual').checked){
+  // Remove the common adoption transition and show the simulated
+  // incremental effects against a straight BGP reference.
+  const x=t=>left+(w-left-right)*(t-first)/(last-first);
+  const scale=Math.log1p(fullGain/100)||1;
+  const y=(t,delta)=>rate?162-125*delta/scale:190-108*(t-first)/(last-first)-49*delta/scale;
+  let html='<path stroke="#8e99a7" fill="none" d="M'+left+' 24V205H'+(w-right)+'"/>';
+  for(const h of [48,92,136,180])html+='<path stroke="#e3e8ee" d="M'+left+' '+h+'H'+(w-right)+'"/>';
+  html+='<text transform="translate(21 112) rotate(-90)" text-anchor="middle">'+(rate?'Growth rate':'Log GDP per worker')+'</text>';
+  html+='<text x="'+x(0)+'" y="16" text-anchor="middle">Reform</text><path stroke="#8795a8" stroke-dasharray="4 4" d="M'+x(0)+' 23V205"/>';
+  for(const i of [0,1]){
+   const pts=paths[i].data.map((p,j)=>x(p.t)+','+y(p.t,p[key]-paths[0].data[j][key]));
+   if(rate)pts.splice(-first,0,x(0)+','+y(0,0));
+   html+='<polyline fill="none" stroke="'+(i?'#0875d1':'#78818c')+'" stroke-width="3" stroke-dasharray="'+(i?'none':'6 4')+'" points="'+pts.join(' ')+'"/>';
+  }
+  const caption=rate?'Same BGP rate':paths[1].limit>paths[0].limit?'Higher level':'Same level';
+  html+='<text x="'+(w-right)+'" y="'+(rate?184:24)+'" text-anchor="end" style="fill:#075faa">'+caption+'</text>';
+  svg.innerHTML=html+'<text x="'+w/2+'" y="230" text-anchor="middle">Time →</text><path class="cursor" stroke="#b6c0ca" d="M0 32V205"/>';
+  return;
+ }
  const vals=paths.flatMap(p=>p.data.map(v=>v[key]));
- const min=Math.min(...vals), max=key==='gap'?Math.max(.04,fullGain):Math.max(...vals);
+ const min=Math.min(...vals), max=Math.max(...vals);
  const step=Math.max(.001,Math.ceil((max-min)/4*1000)/1000);
  const x=t=>left+(w-left-right)*(t-first)/(last-first);
  const y=v=>205-174*(v-min)/(4*step);
@@ -166,10 +187,7 @@ function chart(key){
   const points=paths[i].data.slice();
   if(rate)points.splice(-first,0,{t:0,growth:paths[i].trend});
   const coords=points.map(p=>x(p.t)+','+y(p[key])).join(' ');
-  if(key==='gap' && i===1){
-   html+='<polygon fill="#0875d11a" points="'+coords+' '+x(last)+',205 '+x(first)+',205"/>';
-  }
-  html+='<polyline fill="none" stroke-linejoin="round" '+(i?'stroke="#0875d1" stroke-width="3"':'stroke="#162e4c" stroke-width="2" stroke-dasharray="6 4"')+' points="'+coords+'"/>';
+  html+='<polyline fill="none" stroke-linejoin="round" '+(i?'stroke="#0875d1" stroke-width="3"':'stroke="#78818c" stroke-width="2" stroke-dasharray="6 4"')+' points="'+coords+'"/>';
  }
  svg.innerHTML=html+'<path class="cursor" stroke="#778899" d="M0 24V205"/>';
 }
@@ -177,18 +195,21 @@ function inspect(){
  const t=+$('year').value;
  $('selected').textContent=t;
  const [a,b]=paths.map(p=>p.data[t-first]);
- for(const key of ['growth','gap']){
+ for(const key of ['growth','level']){
   const svg=$(key),marker=svg.querySelector('.cursor');
   if(marker)marker.setAttribute('transform','translate('+(left+(svg.clientWidth-left-right)*(t-first)/(last-first))+',0)');
-  if(key==='gap'){
-   $('gapValue').textContent='Year '+t+' · +'+b.gap.toFixed(3)+'%';
+  if(key==='level'){
+   $('gapValue').textContent='Year '+t+' · GDP gain +'+b.gap.toFixed(3)+'%';
    continue;
   }
   $('rates').innerHTML='<span>Baseline '+a.growth.toFixed(5)+'%</span><strong>Reform '+b.growth.toFixed(5)+'%</strong><br>Difference '+(b.growth-a.growth).toFixed(5)+' pp';
  }
 }
-function render(){chart('growth');chart('gap');inspect()}
-for(const key of ['growth','gap']){
+$('actual').onchange=render;
+function render(){
+ $('note').textContent=$('actual').checked?'Simulated paths. Log output is zero at reform.':'Schematic · common trend simplified and effects magnified. Readouts use simulated values.';
+ chart('growth');chart('level');inspect()}
+for(const key of ['growth','level']){
  const svg=$(key);
  svg.onpointerdown=svg.onpointermove=e=>{
   const r=svg.getBoundingClientRect();
@@ -199,6 +220,7 @@ for(const key of ['growth','gap']){
 $('year').oninput=inspect;
 for(const id of ['c','beta','phi'])$(id).oninput=update;
 $('defaults').onclick=$('reset').onclick=()=>{
+ $('actual').checked=false;
  for(const input of root.querySelectorAll('input'))input.value=input.defaultValue;
  update();
 };
