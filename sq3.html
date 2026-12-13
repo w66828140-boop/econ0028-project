@@ -130,12 +130,12 @@ const $=id=>root.getElementById(id);
 const n=.01, alpha=.33, delta=.05, share=1-alpha;
 const first=-50, left=58,right=18;
 let last=100;
-let paths,fullGain;
+let paths,fullGain,overview;
 
 // A relative to the no-AI BGP has a closed form. With common saving
 // and research shares, z=(K/K_BGP)^(1-alpha) starts at one and satisfies
 // z'=(1-alpha)(delta+n+g)[(A/A_BGP)^(1-alpha)-z].
-function simulate(M,d){
+function simulate(M,d,end=last){
  const g=n/d, speed=share*(delta+n+g);
  const logA=t=>Math.log1p((M-1)*(-Math.expm1(-n*t)))/d;
  const dz=(t,z)=>speed*(Math.exp(share*logA(t))-z);
@@ -144,7 +144,7 @@ function simulate(M,d){
  for(let t=first;t<0;t++) data.push({t,level:g*t,growth:100*g});
  // Integrate capital by RK4. Differentiate the same log output
  // analytically, retaining the right-hand derivative at reform.
- for(let t=0;t<=last;t++){
+ for(let t=0;t<=end;t++){
   const a=logA(t);
   const da=g*(M-1)*Math.exp(-n*t-d*a);
   data.push({t,level:g*t+share*a+alpha/share*Math.log(z),
@@ -162,6 +162,8 @@ function update(){
  const M=1+b*(.686*.22+.314*.09);
  paths=[simulate(M,d),simulate(M+b*.314*.13*c,d)];
  const [base,reform]=paths;
+ // Extend only the diagram beyond the inspection window, using the same RK4 model.
+ overview=last===500?paths:[simulate(M,d,500),simulate(M+b*.314*.13*c,d,500)];
  // Hold the gain axis fixed as closure varies, using parity as its upper bound.
  fullGain=100*Math.expm1(Math.log1p(b*.314*.13/M)/d);
  base.data.forEach((point,i)=>{
@@ -178,6 +180,9 @@ function update(){
  $('gain').textContent=(100*Math.expm1(reform.limit-base.limit)).toFixed(3)+'%';
  render();
 }
+function windowWidth(w){
+ return (w-left-right)*(!$('actual').checked && last<500 ? .55 : 1);
+}
 function chart(key){
  const svg=$(key),w=svg.clientWidth;
  if(!w)return;
@@ -187,21 +192,26 @@ function chart(key){
  if(!$('actual').checked){
   // Remove the common adoption transition and show the simulated
   // incremental effects against a straight BGP reference.
-  const x=t=>left+(w-left-right)*(t-first)/(last-first);
+  const edge=left+windowWidth(w);
+  const x=t=>t<=last ? left+windowWidth(w)*(t-first)/(last-first)
+    : edge+(w-right-edge)*(1-Math.exp(-.003*(t-last)))/(1-Math.exp(-.003*(500-last)));
   const scale=Math.log1p(fullGain/100)||1;
-  const y=(t,delta)=>rate?162-125*delta/scale:190-108*(t-first)/(last-first)-49*delta/scale;
+  const y=(t,delta)=>rate?162-145*delta/scale:190-78*(x(t)-left)/(w-left-right)-76*delta/scale;
   let html='<path stroke="#8e99a7" fill="none" d="M'+left+' 24V205H'+(w-right)+'"/>';
   for(const h of [48,92,136,180])html+='<path stroke="#e3e8ee" d="M'+left+' '+h+'H'+(w-right)+'"/>';
   html+='<text transform="translate(21 112) rotate(-90)" text-anchor="middle">'+(rate?'Growth rate':'Log GDP per worker')+'</text>';
   html+='<text x="'+x(0)+'" y="16" text-anchor="middle">Reform</text><path stroke="#8795a8" stroke-dasharray="4 4" d="M'+x(0)+' 23V205"/>';
+  if(last<500){
+   html+='<rect x="'+edge+'" y="30" width="'+(w-right-edge)+'" height="175" fill="#edf5fc" opacity=".65"/><path stroke="#8ca4bb" stroke-dasharray="2 3" d="M'+edge+' 30V205"/><text x="'+(edge+w-right)/2+'" y="222" text-anchor="middle">Later</text>';
+  }
   for(const i of [0,1]){
-   const pts=paths[i].data.map((p,j)=>x(p.t)+','+y(p.t,p[key]-paths[0].data[j][key]));
+   const pts=overview[i].data.map((p,j)=>x(p.t)+','+y(p.t,p[key]-overview[0].data[j][key]));
    if(rate)pts.splice(-first,0,x(0)+','+y(0,0));
    html+='<polyline fill="none" stroke="'+(i?'#0875d1':'#78818c')+'" stroke-width="3" stroke-dasharray="'+(i?'none':'6 4')+'" points="'+pts.join(' ')+'"/>';
   }
   const caption=rate?'Same long-run rate':paths[1].limit>paths[0].limit?'Higher level':'Same level';
   html+='<text x="'+(w-right)+'" y="'+(rate?184:24)+'" text-anchor="end" style="fill:#075faa">'+caption+'</text>';
-  for(const t of ticks)html+='<text x="'+x(t)+'" y="222" text-anchor="middle">'+t+'</text>';
+  for(const t of ticks.filter(t=>w>=420||t===first||t===0||t===last))html+='<text x="'+x(t)+'" y="222" text-anchor="middle">'+t+'</text>';
   svg.innerHTML=html+'<text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text><path class="cursor" stroke="#b6c0ca" d="M0 32V205"/>';
   return;
  }
@@ -233,7 +243,7 @@ function inspect(){
  const [a,b]=paths.map(p=>p.data[t-first]);
  for(const key of ['growth','level']){
   const svg=$(key),marker=svg.querySelector('.cursor');
-  if(marker)marker.setAttribute('transform','translate('+(left+(svg.clientWidth-left-right)*(t-first)/(last-first))+',0)');
+  if(marker)marker.setAttribute('transform','translate('+(left+windowWidth(svg.clientWidth)*(t-first)/(last-first))+',0)');
   if(key==='level'){
    $('gapValue').textContent='Year '+t+' · GDP gain +'+b.gap.toFixed(3)+'%';
    continue;
@@ -244,13 +254,13 @@ function inspect(){
 for(const el of root.querySelectorAll('[name=view]'))el.onchange=render;
 for(const el of root.querySelectorAll('[name=horizon]'))el.onchange=update;
 function render(){
- $('note').textContent=$('actual').checked?'Simulated paths. Log output is zero at reform.':'Schematic · common trend simplified and effects magnified. Readouts use simulated values.';
+ $('note').textContent=$('actual').checked?'Simulated paths. Log output is zero at reform.':'Schematic · effects magnified. Readouts use simulated values.'+(last<500?' Shading compresses the transition beyond year '+last+' to year 500.':'');
  chart('growth');chart('level');inspect()}
 for(const key of ['growth','level']){
  const svg=$(key);
  svg.onpointerdown=svg.onpointermove=e=>{
   const r=svg.getBoundingClientRect();
-  $('year').value=Math.round(first+(last-first)*(e.clientX-r.left-left)/(r.width-left-right));
+  $('year').value=Math.round(first+(last-first)*(e.clientX-r.left-left)/windowWidth(r.width));
   inspect();
  };
 }
