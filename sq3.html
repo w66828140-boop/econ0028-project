@@ -154,11 +154,10 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 <li>Vary β or φ one at a time and compare the two paths.</li>
 </ol>
 </details>
-<footer id="references" aria-labelledby="refs-title">
-<h2 id="refs-title">References</h2>
+<details id="references"><summary>References</summary>
 <p>Bloom, N., Jones, C.I., Van Reenen, J. and Webb, M. (2020). Are ideas getting harder to find? <cite>American Economic Review</cite>, [online] 110(4), pp.1104–1144. doi:<a href="https://doi.org/10.1257/aer.20180338">10.1257/aer.20180338</a>.</p>
 <p>Jones, C.I. (1995). R &amp; D-based models of economic growth. <cite>Journal of Political Economy</cite>, [online] 103(4), pp.759–784. Available at: <a href="https://www.jstor.org/stable/2138581">https://www.jstor.org/stable/2138581</a> [Accessed 12 Dec. 2026].</p>
-</footer>
+</details>
 </main>
 </template>
 <script>
@@ -391,7 +390,7 @@ new ResizeObserver(render).observe($('growth'));
 // Native fragment navigation cannot reach headings inside the shadow root.
 function showSection(){
  const id=location.hash.slice(1);
- if(id==='suggested') $('suggested').open=true;
+ if(id==='suggested'||id==='references') $(id).open=true;
  if(['section02','suggested','references'].includes(id)) $(id).scrollIntoView();
 }
 window.addEventListener('hashchange',showSection);
