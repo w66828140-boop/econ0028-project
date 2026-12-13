@@ -96,8 +96,8 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 </div>
 <div class="row">
 <div class="options" role="radiogroup" aria-label="Chart view">
-<label><input type="radio" name="view" id="illustrative"><span>Illustrative view</span></label>
-<label><input type="radio" name="view" id="actual" checked><span>Actual simulation</span></label>
+<label><input type="radio" name="view" id="illustrative" checked><span>Illustrative view</span></label>
+<label><input type="radio" name="view" id="actual"><span>Actual simulation</span></label>
 </div>
 <div class="options" role="radiogroup" aria-label="Years after reform">
 <label><input type="radio" name="horizon" value="50"><span>50 years</span></label>
@@ -260,8 +260,13 @@ function chart(key){
    if(rate)pts.splice(-first,0,x(0)+','+y(0,0));
    html+='<polyline fill="none" stroke="'+(i?'#0875d1':'#78818c')+'" stroke-width="3" stroke-dasharray="'+(i?'none':'6 4')+'" points="'+pts.join(' ')+'"/>';
   }
-  const caption=rate?'Same long-run rate':paths[1].limit>paths[0].limit?'Higher level':'Same level';
-  html+='<text x="'+(w-right)+'" y="'+(rate?184:24)+'" text-anchor="end" style="fill:#075faa">'+caption+'</text>';
+  const gain=permanent(paths);
+  if(!rate && gain>0){
+   const top=y(500,overview[1].data.at(-1).level-overview[0].data.at(-1).level);
+   html+='<path class="spread" d="M'+(w-right+2)+' '+top+'h6V'+y(500,0)+'h-6" fill="none" stroke="#075faa" stroke-width="2"/>';
+  }
+  const caption=rate?'Same long-run rate':gain>0?'Long run +'+gain.toFixed(3)+'%':'Same level';
+  html+='<text x="'+(w-right)+'" y="'+(rate?184:32)+'" text-anchor="end" style="fill:#075faa">'+caption+'</text>';
   for(const t of ticks.filter(t=>w>=420||t===first||t===0||t===last))html+='<text x="'+x(t)+'" y="222" text-anchor="middle">'+t+'</text>';
   svg.innerHTML=html+'<text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text><path class="cursor" stroke="#b6c0ca" d="M0 32V205"/>';
   return;
