@@ -269,7 +269,7 @@ function chart(key){
  const field=rate?'growth':'gap';
  const vals=paths.flatMap(p=>p.data.map(v=>v[field]));
  const limit=permanent(paths);
- if(!rate)vals.push(limit);
+ if(!rate)vals.push(fullGain);
  const min=Math.min(...vals), max=Math.max(...vals);
  const precision=max>min && max-min<.004?5:3;
  const unit=10**precision;
