@@ -52,6 +52,8 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 .eq:hover .copy,.copy:focus{opacity:1}
 @media(max-width:650px),(hover:none){.eq{padding-bottom:32px}.copy{top:auto;bottom:0;opacity:1;padding:4px}}
 @media print{.copy{display:none}}
+#references p{font-size:14px;line-height:1.65;padding-left:1.5em;text-indent:-1.5em;overflow-wrap:anywhere;break-inside:avoid}
+#references a{color:#075faa}
 </style>
 <main>
 <header>SQ3 &nbsp; / &nbsp; ECON0028 · GROUP 6<button type="button" id="reset">↺ Reset</button></header>
@@ -152,6 +154,11 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 <li>Vary β or φ one at a time and compare the two paths.</li>
 </ol>
 </details>
+<footer id="references" aria-labelledby="refs-title">
+<h2 id="refs-title">References</h2>
+<p>Bloom, N., Jones, C.I., Van Reenen, J. and Webb, M. (2020). Are ideas getting harder to find? <cite>American Economic Review</cite>, [online] 110(4), pp.1104–1144. doi:<a href="https://doi.org/10.1257/aer.20180338">10.1257/aer.20180338</a>.</p>
+<p>Jones, C.I. (1995). R &amp; D-based models of economic growth. <cite>Journal of Political Economy</cite>, [online] 103(4), pp.759–784. Available at: <a href="https://www.jstor.org/stable/2138581">https://www.jstor.org/stable/2138581</a> [Accessed 12 Dec. 2026].</p>
+</footer>
 </main>
 </template>
 <script>
@@ -382,11 +389,13 @@ window.addEventListener('pageshow',()=>setTimeout(openSimulation,0));
 openSimulation();
 new ResizeObserver(render).observe($('growth'));
 // Native fragment navigation cannot reach headings inside the shadow root.
-function showSection02(){
- if(location.hash==='#section02') $('section02').scrollIntoView();
+function showSection(){
+ const id=location.hash.slice(1);
+ if(id==='suggested') $('suggested').open=true;
+ if(['section02','suggested','references'].includes(id)) $(id).scrollIntoView();
 }
-window.addEventListener('hashchange',showSection02);
-requestAnimationFrame(showSection02);
+window.addEventListener('hashchange',showSection);
+requestAnimationFrame(showSection);
 })();
 </script></div>
 <!-- SQ3 END -->
