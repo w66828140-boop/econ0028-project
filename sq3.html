@@ -43,6 +43,15 @@ math{font-family:"Latin Modern Math","Cambria Math",math}
 .eq.sum{flex-flow:row wrap;justify-content:center;gap:8px 0}
 .gainFormula{font-size:clamp(17px,4.8vw,24px);padding:18px 4px}
 @media(max-width:400px){.eq{font-size:clamp(14px,4.2vw,16px)}.gainFormula{font-size:clamp(15px,4.8vw,18px)}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(12px,2vw,15px)}
+caption{text-align:left;color:#075faa;font-weight:600;padding:10px 0}
+th,td{padding:9px 5px;text-align:right;border-bottom:1px solid #e2e8ef}
+th:first-child{text-align:left}thead{background:#f5f8fc}
+.eq{position:relative}
+.copy{position:absolute;right:2px;top:2px;color:#075faa;background:white;font-size:11px;opacity:0}
+.eq:hover .copy,.copy:focus{opacity:1}
+@media(max-width:650px),(hover:none){.eq{padding-bottom:32px}.copy{top:auto;bottom:0;opacity:1;padding:4px}}
+@media print{.copy{display:none}}
 </style>
 <main>
 <header>SQ3 &nbsp; / &nbsp; ECON0028 · GROUP 6<button type="button" id="reset">↺ Reset</button></header>
@@ -50,24 +59,27 @@ math{font-family:"Latin Modern Math","Cambria Math",math}
 <button type="button" id="jump">Explore the model ↓</button>
 <div class="reading">
 <h2><em>01</em> Theoretical derivation</h2>
-<p>Following the R&amp;D growth framework of Jones (1995), a one-off permanent increase in female AI adoption raises the aggregate adoption multiplier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mover><mi>a</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">M=1+\beta\bar a</annotation></semantics></math> to a new constant level (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mover><mi>M</mi><mo accent="true">̇</mo></mover><mi>M</mi></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\dot M}{M}=0</annotation></semantics></math> after reform). The research labour share r stays fixed, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mover><mi>L</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><msub><mi>L</mi><mi>A</mi></msub></mfrac><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\frac{\dot L_A}{L_A}=n</annotation></semantics></math>. Knowledge grows at the rate</p>
+<p>Permanently raising female AI adoption increases the multiplier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mover><mi>a</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">M=1+\beta\bar a</annotation></semantics></math> to a new constant level (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mover><mi>M</mi><mo accent="true">̇</mo></mover><mi>M</mi></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\dot M}{M}=0</annotation></semantics></math> after reform). The research labour share r stays fixed, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mover><mi>L</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><msub><mi>L</mi><mi>A</mi></msub></mfrac><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\frac{\dot L_A}{L_A}=n</annotation></semantics></math>. Knowledge grows at the rate</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mfrac><mover><mi>A</mi><mo accent="true">̇</mo></mover><mi>A</mi></mfrac><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>M</mi><msup><mi>A</mi><mrow><mi>ϕ</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>L</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">g_A=\frac{\dot A}{A}=\theta_0 M A^{\phi-1} L_A</annotation></semantics></math></div>
-<p>Taking logs and differentiating with respect to time gives</p>
+<p>Log differentiation gives</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mover><mi>g</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><msub><mi>g</mi><mi>A</mi></msub></mfrac><mo>=</mo><mi>n</mi><mo>+</mo><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo>−</mo><mn>1</mn><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><msub><mi>g</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\frac{\dot g_A}{g_A}=n+(\phi-1)g_A</annotation></semantics></math></div>
-<p>With diminishing returns to knowledge accumulation (φ &lt; 1, Bloom et al., 2020), knowledge growth is constant on the balanced growth path. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>g</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot g_A=0</annotation></semantics></math> gives</p>
+<p>In Jones’s (1995) semi-endogenous model, φ &lt; 1. On the balanced growth path (BGP), knowledge growth is constant. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>g</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot g_A=0</annotation></semantics></math> gives</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>A</mi><mo>*</mo></msubsup><mo>=</mo><msubsup><mi>g</mi><mi>y</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>ϕ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g_A^*=g_y^*=\frac{n}{1-\phi}</annotation></semantics></math></div>
 <p>Thus, raising female AI adoption permanently boosts research productivity, generating a temporary acceleration in growth, while the long-run steady-state growth rate remains unchanged. On the BGP, the capital-to-effective-labour ratio <math><mfrac><mi>K</mi><mrow><mi>A</mi><msub><mi>L</mi><mi>Y</mi></msub></mrow></mfrac></math> is identical across scenarios, so long-run output per worker <math><mi>y</mi></math> scales proportionally with the knowledge stock <math><mi>A</mi></math>. Accordingly, the adoption shock generates a persistent level effect even without changing the long-run growth rate.</p>
 <h2><em>02</em> Quantifying the permanent gain</h2>
-<p>Integrating the knowledge equation over time gives</p>
+<p>Integrating over time gives</p>
 <div class="eq sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>t</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>ϕ</mi></mrow></msup><mo>=</mo><msubsup><mi>A</mi><mn>0</mn><mrow><mn>1</mn><mo>−</mo><mi>ϕ</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">A(t)^{1-\phi}=A_0^{1-\phi}</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>+</mo><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><msub><mi>θ</mi><mn>0</mn></msub><mi>M</mi><mi>r</mi><msub><mi>L</mi><mn>0</mn></msub><mfrac><mrow><msup><mi>e</mi><mrow><mi>n</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">{}+(1-\phi)\theta_0 M r L_0 \frac{e^{nt}-1}{n}</annotation></semantics></math></div>
 <p>Holding male adoption a<sub>M</sub> fixed, closing a fraction c ∈ [0, 1] of the gender gap changes the adoption multiplier as follows.</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>U</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">[</mo><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><msub><mi>a</mi><mi>M</mi></msub><mo>+</mo><mi>q</mi><msub><mi>a</mi><mi>F</mi></msub><mo lspace="0" rspace="0" stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">M_U=1+\beta[(1-q)a_M+q a_F]</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>c</mi></msub><mo>=</mo><msub><mi>M</mi><mi>U</mi></msub><mo>+</mo><mi>β</mi><mi>q</mi><mi>c</mi><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>M</mi></msub><mo>−</mo><msub><mi>a</mi><mi>F</mi></msub><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_c=M_U+\beta q c(a_M-a_F)</annotation></semantics></math></div>
-<p>On the balanced growth path, output per worker is proportional to knowledge. As t → ∞, the permanent percentage gain relative to unequal adoption is</p>
+<p>As t → ∞, the percentage gain relative to unequal adoption is</p>
 <div class="eq gainFormula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>y</mi><mrow><mi>L</mi><mi>R</mi></mrow></msubsup><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>100</mn><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">[</mo><msup><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mfrac><msub><mi>M</mi><mi>c</mi></msub><msub><mi>M</mi><mi>U</mi></msub></mfrac><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>−</mo><mn>1</mn><mo lspace="0" rspace="0" stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G_y^{LR}(c)=100\left[\left(\frac{M_c}{M_U}\right)^{1/(1-\phi)}-1\right]</annotation></semantics></math></div>
-<p>Under our illustrative baseline calibration (a<sub>M</sub> = 0.22, a<sub>F</sub> = 0.09, q = 0.314, β = 0.2, φ = 0.5), half closure raises long-run output per worker by <strong>0.79%</strong> and full closure by <strong>1.58%</strong>. All scenarios converge to <strong>2% annual growth</strong> when n = 0.01.</p>
-<p>The 1.58% gain is an illustrative model projection. It is roughly twice the initial innovation gain (0.788%) and should not be interpreted as an empirical estimate. Knowledge accumulates over time, and higher output induces further capital investment.</p>
+<p>The amplification of the long-run gain is driven by knowledge accumulation. At φ = 0.5, the elasticity of long-run output with respect to research productivity is 1/(1 − φ) = 2. Capital accumulation affects the transition but adds no independent long-run multiplier because capital per effective worker converges to the same value.</p>
+<p>At the default calibration, half closure raises long-run output per worker by <strong>0.79%</strong> and full closure by <strong id="projection"></strong>. Both paths converge to 2% annual growth. These are illustrative model projections, not empirical forecasts.</p>
+<table><caption>Full closure · default calibration</caption>
+<thead><tr><th>Years after reform</th><th>Output gain per worker</th><th>Share of permanent gain</th></tr></thead>
+<tbody id="milestones"></tbody></table>
 <h2 id="experiment" tabindex="-1"><em>03</em> Interactive experiment</h2>
-<p>Move the slider to raise female adoption from 9% towards the male rate of 22%. Compare growth and output against the same economy with the adoption gap left open.</p>
+<p>Raise female adoption from 9% towards the male rate of 22% and compare both paths.</p>
 </div>
 <article>
 <div class="row"><label for="c">Share of the adoption gap closed</label><output id="closure"></output></div>
@@ -84,8 +96,8 @@ math{font-family:"Latin Modern Math","Cambria Math",math}
 </div>
 <div class="row">
 <div class="options" role="radiogroup" aria-label="Chart view">
-<label><input type="radio" name="view" id="illustrative" checked><span>Illustrative view</span></label>
-<label><input type="radio" name="view" id="actual"><span>Actual simulation</span></label>
+<label><input type="radio" name="view" id="illustrative"><span>Illustrative view</span></label>
+<label><input type="radio" name="view" id="actual" checked><span>Actual simulation</span></label>
 </div>
 <div class="options" role="radiogroup" aria-label="Years after reform">
 <label><input type="radio" name="horizon" value="50"><span>50 years</span></label>
@@ -98,7 +110,7 @@ math{font-family:"Latin Modern Math","Cambria Math",math}
 <div><h3>A. Growth rate effect</h3><small>GDP per worker growth (% per year)</small>
 <svg id="growth" role="img" aria-label="Annual growth before and after reform"></svg>
 <div class="values" id="rates"></div></div>
-<div><h3>B. Level effect</h3><small>Log GDP per worker</small>
+<div><h3>B. Level effect</h3><small id="levelUnit"></small>
 <svg id="level" role="img" aria-label="Log GDP per worker over time"></svg>
 <strong class="values" id="gapValue"></strong></div>
 </div>
@@ -112,11 +124,14 @@ math{font-family:"Latin Modern Math","Cambria Math",math}
 </div>
 </article>
 <blockquote>No permanent growth effect does not mean no permanent economic benefit.</blockquote>
-<p>When AI raises research productivity, closing the gap speeds up idea creation. As knowledge accumulates, diminishing returns gradually remove the extra growth. Both economies return to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>ϕ</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{n}{1-\phi}</annotation></semantics></math>, but the additional knowledge and capital sustain a higher level of output per worker.</p>
 <p>If AI adoption changes the elasticity of knowledge accumulation rather than merely raising research productivity, it could also affect the long-run growth rate. This possibility remains beyond the scope of our baseline model.</p>
 <details><summary>Model assumptions and data</summary>
-<p>Jones (1995), adapted by Group 6. Both economies start on the same balanced growth path without AI. At year zero, baseline adoption rises to 22% for men and 9% for women. The alternative closes a fraction c of that 13 percentage point gap. We use UNESCO’s global female researcher share (31.4%, 2023) as a proxy for q. Adoption rates measure regular coding agent use among quantitative social scientists (Lyttelton et al., 2026a, Fig. 3). The survey may not represent researchers worldwide.</p>
-<div class="eq sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mo stretchy="false" form="prefix">[</mo><mn>0.686</mn><mo>×</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">M(c)=1+eta[0.686	imes0.22</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>+</mo><mn>0.314</mn><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>0.09</mn><mo>+</mo><mn>0.13</mn><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">{}+0.314(0.09+0.13c)]</annotation></semantics></math></div><p>Labour grows at 1% per year. Capital’s share is 33%, depreciation 5%, saving 20% and the research share 5%.  These are illustrative model projections.</p>
+<p>Both economies start on the same no-AI BGP. At year zero, baseline adoption becomes 22% for men and 9% for women. Closing fraction c of the gap raises female adoption by 13c percentage points.</p>
+<p>Group 6’s illustrative calibration combines two different measures. The adoption inputs proxy regular coding-agent use among quantitative social scientists, while q = 31.4% represents women’s share of researchers worldwide. The populations and denominators differ, so this exercise cannot establish global adoption rates.</p>
+<p>Calibration references from the group guide: <a href="https://www.anthropic.com/research/coding-agents-social-sciences">coding-agent survey</a> and <a href="https://www.uis.unesco.org/en/2026-rd-data-release">UNESCO UIS research statistics</a>.</p>
+<p><a href="https://doi.org/10.1086/262002">Jones (1995)</a> provides the theoretical framework. <a href="https://doi.org/10.1257/aer.20180338">Bloom et al. (2020)</a> motivate diminishing returns empirically. We do not use their study to estimate φ. The 0–0.8 slider is an illustrative sensitivity range, not a confidence interval.</p>
+<p>Defaults are β = 0.2 and φ = 0.5. Capital follows annual RK4 steps. Each milestone divides the simulated percentage gain by the unrounded permanent gain. The right chart in simulation mode plots 100 × (y<sub>reform</sub>/y<sub>baseline</sub> − 1).</p>
+<div class="eq sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mo stretchy="false" form="prefix">[</mo><mn>0.686</mn><mo>×</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">M(c)=1+\beta[0.686\times0.22</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>+</mo><mn>0.314</mn><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>0.09</mn><mo>+</mo><mn>0.13</mn><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">{}+0.314(0.09+0.13c)]</annotation></semantics></math></div><p>Labour grows at 1% per year. Capital’s share is 33%, depreciation 5%, saving 20% and the research share 5%.  These are illustrative model projections.</p>
 </details>
 </main>
 </template>
@@ -128,6 +143,25 @@ root.append(host.querySelector('template').content.cloneNode(true));
 root.getElementById('jump').onclick=()=>root.getElementById('experiment').focus();
 
 const $=id=>root.getElementById(id);
+// Read the source directly from MathML so backslashes never enter JS literals.
+for(const block of root.querySelectorAll('.eq')){
+ const parts=Array.from(block.querySelectorAll('annotation'),a=>a.textContent);
+ const tex=parts.join(block.classList.contains('sum')?' ':String.raw` \\ `);
+ const source=parts.length>1&&!block.classList.contains('sum')
+  ?String.raw`\begin{gathered}`+tex+String.raw`\end{gathered}`:tex;
+ const btn=document.createElement('button');
+ btn.className='copy';
+ btn.type='button';
+ btn.textContent='Copy LaTeX';
+ btn.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(source);
+   btn.textContent='Copied';
+   setTimeout(()=>btn.textContent='Copy LaTeX',1200);
+  }catch{window.prompt('Copy LaTeX',source)}
+ };
+ block.append(btn);
+}
 const n=.01, alpha=.33, delta=.05, share=1-alpha;
 const first=-50, left=58,right=18;
 let last=100;
@@ -155,22 +189,38 @@ function simulate(M,d,end=last){
  }
  return {data,trend:100*g,limit:Math.log(M)/d};
 }
+function scenarios(c,b,d,end){
+ const M=1+b*(.686*.22+.314*.09);
+ const base=simulate(M,d,end), reform=simulate(M+b*.314*.13*c,d,end);
+ base.data.forEach((point,i)=>{
+  point.gap=0;
+  reform.data[i].gap=100*Math.expm1(reform.data[i].level-point.level);
+ });
+ return [base,reform];
+}
+function permanent([base,reform]){
+ return 100*Math.expm1(reform.limit-base.limit);
+}
+// The text and table always describe the initial calibration, independent of sliders.
+function milestones(){
+ const reference=scenarios(1,$('beta').defaultValue/100,1-$('phi').defaultValue/100,100);
+ const total=permanent(reference);
+ $('projection').textContent=total.toFixed(2)+'%';
+ $('milestones').innerHTML=[20,50,100].map(t=>{
+  const gain=reference[1].data[t-first].gap;
+  return '<tr><th scope="row">'+t+'</th><td>'+gain.toFixed(2)+'%</td><td>'+Math.round(100*gain/total)+'%</td></tr>';
+ }).join('');
+}
+milestones();
 function update(){
  last=Number(root.querySelector('[name=horizon]:checked').value);
  $('year').max=last;
  $('year').value=Math.min(last,Number($('year').value));
  const c=$('c').value/100,b=$('beta').value/100,d=1-$('phi').value/100;
- const M=1+b*(.686*.22+.314*.09);
- paths=[simulate(M,d),simulate(M+b*.314*.13*c,d)];
+ paths=scenarios(c,b,d,last);
  const [base,reform]=paths;
- // Extend only the diagram beyond the inspection window, using the same RK4 model.
- overview=last===500?paths:[simulate(M,d,500),simulate(M+b*.314*.13*c,d,500)];
- // Hold the gain axis fixed as closure varies, using parity as its upper bound.
- fullGain=100*Math.expm1(Math.log1p(b*.314*.13/M)/d);
- base.data.forEach((point,i)=>{
-  point.gap=0;
-  reform.data[i].gap=100*Math.expm1(reform.data[i].level-point.level);
- });
+ overview=last===500?paths:scenarios(c,b,d,500);
+ fullGain=100*Math.expm1(Math.log1p(b*.314*.13/(1+b*(.686*.22+.314*.09)))/d);
  $('closure').value=$('c').value+'%';
  $('female').textContent='Female adoption '+(9+13*c).toFixed(2)+'%';
  $('scenario').textContent='Reform · '+$('closure').value+' closure';
@@ -178,7 +228,7 @@ function update(){
  $('elastic').textContent=(1-d).toFixed(2);
  $('change').textContent=(reform.trend-base.trend).toFixed(2)+' pp';
  $('bgp').textContent='Both converge to '+base.trend.toFixed(3)+'% per year';
- $('gain').textContent=(100*Math.expm1(reform.limit-base.limit)).toFixed(3)+'%';
+ $('gain').textContent=permanent(paths).toFixed(3)+'%';
  render();
 }
 function windowWidth(w){
@@ -216,26 +266,38 @@ function chart(key){
   svg.innerHTML=html+'<text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text><path class="cursor" stroke="#b6c0ca" d="M0 32V205"/>';
   return;
  }
- const vals=paths.flatMap(p=>p.data.map(v=>v[key]));
+ const field=rate?'growth':'gap';
+ const vals=paths.flatMap(p=>p.data.map(v=>v[field]));
+ const limit=permanent(paths);
+ if(!rate)vals.push(limit);
  const min=Math.min(...vals), max=Math.max(...vals);
- const step=Math.max(.001,Math.ceil((max-min)/4*1000)/1000);
+ const precision=max>min && max-min<.004?5:3;
+ const unit=10**precision;
+ const step=Math.max(1,Math.ceil((max-min)*unit/4))/unit;
  const x=t=>left+(w-left-right)*(t-first)/(last-first);
  const y=v=>205-174*(v-min)/(4*step);
  let html='';
  for(let i=0;i<=4;i++){
   const v=min+i*step,h=y(v);
-  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(3)+'</text>';
+  html+='<path stroke="#dce4ed" d="M'+left+' '+h+'H'+(w-right)+'"/><text x="51" text-anchor="end" y="'+(h+4)+'">'+v.toFixed(precision)+'</text>';
  }
  for(const t of ticks){
   html+='<text text-anchor="middle" x="'+x(t)+'" y="224">'+t+'</text>';
  }
  html+='<text text-anchor="middle" x="'+x(0)+'" y="16">Reform</text><path stroke="#8795a8" stroke-dasharray="3 3" d="M'+x(0)+' 20V205"/><text x="'+w/2+'" y="245" text-anchor="middle">Years since reform</text>';
+ if(!rate){
+  const h=y(limit);
+  html+='<path class="limit" stroke="#075faa" stroke-width="1.6" stroke-dasharray="7 5" d="M'+left+' '+h+'H'+(w-right)+'"/>';
+  html+='<text x="'+(w-right)+'" y="'+(h-8)+'" text-anchor="end" style="fill:#075faa">Long run '+limit.toFixed(3)+'%</text>';
+ }
  for(const i of [1,0]){
   const points=paths[i].data.slice();
   if(rate)points.splice(-first,0,{t:0,growth:paths[i].trend});
-  const coords=points.map(p=>x(p.t)+','+y(p[key])).join(' ');
+  const coords=points.map(p=>x(p.t)+','+y(p[field])).join(' ');
   html+='<polyline fill="none" stroke-linejoin="round" '+(i?'stroke="#0875d1" stroke-width="3"':'stroke="#78818c" stroke-width="2" stroke-dasharray="6 4"')+' points="'+coords+'"/>';
  }
+ // Keep the zero-gain reference visible when it coincides with both paths.
+ if(!rate && limit===0)html+='<path stroke="#075faa" stroke-dasharray="7 5" d="M'+left+' 205H'+(w-right)+'"/>';
  svg.innerHTML=html+'<path class="cursor" stroke="#778899" d="M0 24V205"/>';
 }
 function inspect(){
@@ -255,7 +317,8 @@ function inspect(){
 for(const el of root.querySelectorAll('[name=view]'))el.onchange=render;
 for(const el of root.querySelectorAll('[name=horizon]'))el.onchange=update;
 function render(){
- $('note').textContent=$('actual').checked?'Simulated paths. Log output is zero at reform.':'Schematic · effects magnified. Readouts use simulated values.'+(last<500?' Shading compresses the transition beyond year '+last+' to year 500.':'');
+ $('levelUnit').textContent=$('actual').checked?'GDP per worker gain vs baseline (%)':'Log GDP per worker';
+ $('note').textContent=$('actual').checked?'Simulated values. The blue dashed line marks the theoretical long-run gain.':'Schematic — not to scale. Readouts use simulated values.'+(last<500?' Shading compresses the transition beyond year '+last+' to year 500.':'');
  chart('growth');chart('level');inspect()}
 for(const key of ['growth','level']){
  const svg=$(key);
