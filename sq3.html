@@ -67,6 +67,7 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>A</mi><mo>*</mo></msubsup><mo>=</mo><msubsup><mi>g</mi><mi>y</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g_A^*=g_y^*=\frac{n}{1-\varphi}</annotation></semantics></math></div>
 <p>Thus, raising female AI adoption permanently boosts research productivity, generating a temporary acceleration in growth, while the long-run steady-state growth rate remains unchanged. On the BGP, the capital-to-effective-labour ratio <math><mfrac><mi>K</mi><mrow><mi>A</mi><msub><mi>L</mi><mi>Y</mi></msub></mrow></mfrac></math> is identical across scenarios, so long-run output per worker <math><mi>y</mi></math> scales proportionally with the knowledge stock <math><mi>A</mi></math>. Accordingly, the adoption shock generates a persistent level effect even without changing the long-run growth rate.</p>
 <h2><em>02</em> Quantifying the permanent gain</h2>
+<p>While the level effect is a standard implication of semi-endogenous growth models, our contribution lies in quantifying its magnitude and timing in the context of gender disparities in AI adoption.</p>
 <p>Integrating over time gives</p>
 <div class="eq sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>t</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></msup><mo>=</mo><msubsup><mi>A</mi><mn>0</mn><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">A(t)^{1-\varphi}=A_0^{1-\varphi}</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>+</mo><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>φ</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><msub><mi>θ</mi><mn>0</mn></msub><mi>M</mi><mi>r</mi><msub><mi>L</mi><mn>0</mn></msub><mfrac><mrow><msup><mi>e</mi><mrow><mi>n</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">{}+(1-\varphi)\theta_0 M r L_0 \frac{e^{nt}-1}{n}</annotation></semantics></math></div>
 <p>Holding male adoption a<sub>M</sub> fixed, closing a fraction c ∈ [0, 1] of the gender gap changes the adoption multiplier as follows.</p>
@@ -78,7 +79,6 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 <table><caption>Full closure · default calibration</caption>
 <thead><tr><th>Years after reform</th><th>Output gain per worker</th><th>Share of permanent gain</th></tr></thead>
 <tbody id="milestones"></tbody></table>
-<p>While the level effect is a standard implication of semi-endogenous growth models, our contribution lies in quantifying its magnitude and timing in the context of gender disparities in AI adoption.</p>
 <h2 id="experiment" tabindex="-1"><em>03</em> Interactive experiment</h2>
 <p>Raise female adoption from 9% towards the male rate of 22% and compare both paths.</p>
 </div>
@@ -127,8 +127,8 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 <blockquote>No permanent growth effect does not mean no permanent economic benefit.</blockquote>
 <p>If AI adoption changes the elasticity of knowledge accumulation rather than merely raising research productivity, it could also affect the long-run growth rate. This possibility remains beyond the scope of our baseline model.</p>
 <details><summary>Model assumptions and data</summary>
-<p>Both economies start on the same no-AI BGP. At year zero, baseline adoption becomes 22% for men and 9% for women. Closing fraction c of the gap raises female adoption by 13c percentage points.</p>
-<p>See SQ1 for the shared empirical calibration sources. The adoption inputs proxy regular coding-agent use among quantitative social scientists, while q = 31.4% represents women’s share of researchers worldwide. The populations and denominators differ, so this exercise cannot establish global adoption rates.</p>
+<p>Both economies start on the same no-AI BGP. At year zero, the baseline adopts SQ1’s rates of 22% for men and 9% for women. Full closure raises female adoption by 13 percentage points.</p>
+<p>SQ1 uses regular coding-agent use among quantitative social scientists surveyed in 2026 (<a href="https://www.anthropic.com/research/coding-agents-social-sciences">Lyttelton et al., 2026a, Fig. 3</a>). For q, we use the global female researcher share of 31.4% for 2023, published by <a href="https://www.uis.unesco.org/en/2026-rd-data-release">UNESCO UIS (2026)</a>. The survey and global workforce statistics cover different populations and measures, limiting generalisation.</p>
 <p><a href="https://doi.org/10.1086/262002">Jones (1995)</a> provides the theoretical framework. <a href="https://doi.org/10.1257/aer.20180338">Bloom et al. (2020)</a> motivate diminishing returns empirically. We do not use their study to estimate φ. The slider runs from φ = 0 (no knowledge spillovers) to φ = 0.8 (strong spillovers). We stop at 0.8 to show how the multiplier 1/(1 − φ) rises from 1 to 5 while avoiding the extreme sensitivity near φ = 1. This illustrative range is not a confidence interval.</p>
 <p>Defaults are β = 0.2 and φ = 0.5. We integrate the capital equation using fourth-order Runge–Kutta (RK4) with a one-year integration step. Each milestone divides the simulated percentage gain by the unrounded permanent gain. The right chart in simulation mode plots 100 × (y<sub>reform</sub>/y<sub>baseline</sub> − 1).</p>
 <div class="eq sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mo stretchy="false" form="prefix">[</mo><mn>0.686</mn><mo>×</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">M(c)=1+\beta[0.686\times0.22</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>+</mo><mn>0.314</mn><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>0.09</mn><mo>+</mo><mn>0.13</mn><mi>c</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">{}+0.314(0.09+0.13c)]</annotation></semantics></math></div><p>Labour grows at 1% per year. Capital’s share is 33%, depreciation 5%, saving 20% and the research share 5%.  These are illustrative model projections.</p>
@@ -142,6 +142,8 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>A</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>+</mo><msub><mi>g</mi><mi>M</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g_A^*=\frac{n+g_M}{1-\varphi}</annotation></semantics></math></div>
 <p>For fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta\geq 0</annotation></semantics></math>, the adoption share satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq\bar a\leq1</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>M</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>β</mi><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>≤</mo><mn>1</mn><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1\leq M=1+\beta\bar a\leq 1+\beta</annotation></semantics></math>. Constant positive growth would eventually push M above this bound. Adoption alone therefore cannot sustain permanently positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>.</p>
 <p>After our one-off permanent reform, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>M</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_M=0</annotation></semantics></math>, recovering the baseline rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>A</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g_A^*=\frac{n}{1-\varphi}</annotation></semantics></math>.</p>
+<p>A sustained increase in AI productivity, represented by a growing β, could also generate a permanent growth effect if it sustains positive growth in M.</p>
+<p><strong>Sensitivity to the researcher share.</strong> Under full closure, using the Europe and Northern America share (q = 35.6%) instead of the global share (31.4%) raises the illustrative long-run gain from 1.58% to 1.80%, holding all other inputs fixed. See <a href="https://www.uis.unesco.org/en/2026-rd-data-release">UNESCO UIS (2026)</a> (2023 data).</p>
 </details>
 </main>
 </template>
@@ -151,6 +153,19 @@ const host=document.currentScript.parentElement;
 const root=host.attachShadow({mode:'open'});
 root.append(host.querySelector('template').content.cloneNode(true));
 root.getElementById('jump').onclick=()=>root.getElementById('experiment').focus();
+
+// Record each section once, even if print preview fires beforeprint twice.
+let printState;
+window.addEventListener('beforeprint',()=>{
+ if(printState)return;
+ printState=Array.from(root.querySelectorAll('details'),el=>[el,el.open]);
+ for(const [el] of printState)el.open=true;
+});
+window.addEventListener('afterprint',()=>{
+ if(!printState)return;
+ for(const [el,open] of printState)el.open=open;
+ printState=undefined;
+});
 
 const $=id=>root.getElementById(id);
 // Read the source directly from MathML so backslashes never enter JS literals.
