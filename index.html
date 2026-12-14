@@ -8,6 +8,7 @@
 main{max-width:1000px;margin:auto;padding:42px clamp(18px,5vw,60px) 52px}
 main header{color:#0867a6;font:700 12px system-ui;letter-spacing:1.8px}
 main h1{max-width:810px;color:#172e49;font:normal clamp(29px,4vw,41px)/1.16 Georgia,serif;margin:18px 0 30px;text-wrap:balance}
+main h2 .subtitle{display:block;margin-top:5px;font:400 clamp(15px,1.3vw,17px)/1.4 var(--sans);letter-spacing:normal;color:var(--muted);text-wrap:pretty}
 main h2{color:#172e49;font:normal clamp(23px,3vw,30px)/1.25 Georgia,serif}
 .reading{max-width:none}
 .reading p{font:16px/1.7 system-ui;color:#303b49}
@@ -201,16 +202,16 @@ a,strong{color:var(--blue)}
 </section>
 <!-- SQ1 -->
 <section class="chapter" id="sq1" tabindex="-1" aria-label="SQ1 · Innovation">
-<main><header>SQ1 &nbsp; / &nbsp; ECON0028 · GROUP 6</header><h1>How much additional innovation can closing the AI adoption gap generate?</h1><h2><span>01</span>Motivation: the question and evidence</h2>
+<main><header>SQ1 &nbsp; / &nbsp; ECON0028 · GROUP 6</header><h1>How much additional innovation can closing the AI adoption gap generate?</h1><h2><span>01</span>Motivation<small class="subtitle">the question and evidence</small></h2>
 <p>The <a href="#ref1">survey’s 13-percentage-point gap</a> leaves room for more researchers to benefit from AI. Holding the knowledge stock and researcher numbers fixed isolates the immediate effect on new ideas.</p>
-<h2><span>02</span>Mechanism: from adoption to additional innovation</h2><p>In the framework of <a href="#ref3">Jones (1995)</a>, the flow of new knowledge is</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><msup><mi>A</mi><mi>φ</mi></msup><msub><mi>L</mi><mi>A</mi></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>β</mi><mover accent="true"><mi>a</mi><mo>¯</mo></mover><mo>)</mo></mrow></math></div>
+<h2><span>02</span>Mechanism<small class="subtitle">from adoption to additional innovation</small></h2><p>In the framework of <a href="#ref3">Jones (1995)</a>, the flow of new knowledge is</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><msup><mi>A</mi><mi>φ</mi></msup><msub><mi>L</mi><mi>A</mi></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>β</mi><mover accent="true"><mi>a</mi><mo>¯</mo></mover><mo>)</mo></mrow></math></div>
 
 <p>From the <a href="#model">common model</a>, the rise in aggregate adoption is</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Δ</mi><mover accent="true"><mi>a</mi><mo>¯</mo></mover><mo>=</mo><mi>q</mi><mi>Δ</mi><msub><mi>a</mi><mi>F</mi></msub><mo>=</mo><mi>q</mi><mi>c</mi><mo>(</mo><msub><mi>a</mi><mi>M</mi></msub><mo>−</mo><msub><mi>a</mi><mi>F</mi></msub><mo>)</mo></mrow></math></div>
 <p>More existing researchers consequently receive the AI productivity premium, increasing the flow of new knowledge:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Δ</mi><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><msup><mi>A</mi><mi>φ</mi></msup><msub><mi>L</mi><mi>A</mi></msub><mi>β</mi><mi>Δ</mi><mover accent="true"><mi>a</mi><mo>¯</mo></mover></mrow></math></div>
 <p>Dividing this increment by innovation under unequal adoption, U, gives the percentage gain G<sub>I</sub>:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mi>I</mi></msub><mo>=</mo><mn>100</mn><mfrac><mrow><mi>Δ</mi><mover accent="true"><mi>A</mi><mo>˙</mo></mover></mrow><mrow><msub><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mi>U</mi></msub></mrow></mfrac><mo>=</mo><mn>100</mn><mfrac><mrow><mi>β</mi><mi>q</mi><mi>c</mi><mo>(</mo><msub><mi>a</mi><mi>M</mi></msub><mo>−</mo><msub><mi>a</mi><mi>F</mi></msub><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>β</mi><mover accent="true"><mi>a</mi><mo>¯</mo></mover></mrow></mfrac></mrow></math></div>
-<h2><span>03</span>Results: comparing four scenarios</h2>
+<h2><span>03</span>Results<small class="subtitle">comparing four scenarios</small></h2>
 <p>We compare four scenarios and normalise no-AI innovation to 100. The idea index for any scenario s is:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><mn>100</mn><mfrac><mrow><msub><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mi>s</mi></msub></mrow><mrow><msub><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mtext>No AI</mtext></msub></mrow></mfrac><mo>=</mo><mn>100</mn><mo>(</mo><mn>1</mn><mo>+</mo><mi>β</mi><msub><mover accent="true"><mi>a</mi><mo>¯</mo></mover><mi>s</mi></msub><mo>)</mo></mrow></math></div><div class="tablewrap"><table id="table1" style="scroll-margin-top:80px"><caption>Table 1 · Scenario projections using survey adoption rates and shared assumptions</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Male adoption</th><th scope="col">Female adoption</th><th scope="col">Idea index</th><th scope="col">Gain vs unequal adoption</th></tr></thead><tbody><tr><td>No AI</td><td>0%</td><td>0%</td><td>100.000</td><td>-3.460%</td></tr><tr><td>Unequal adoption</td><td>22%</td><td>9%</td><td>103.584</td><td>0.000%</td></tr><tr><td>Half closure</td><td>22%</td><td>15.5%</td><td>103.992</td><td>+0.394%</td></tr><tr class="full"><td>Full closure</td><td>22%</td><td>22%</td><td>104.400</td><td>+0.788%</td></tr></tbody></table></div><p class="note">Note: percentage gain = 100 × (scenario index / unequal-adoption index − 1). Knowledge stocks and researcher numbers are identical across scenarios. Calculations use unrounded values; results are displayed to three decimal places.</p><p>Full closure raises aggregate adoption from <strong>17.918%</strong> to <strong>22%</strong>: new adopters represent <strong>4.082%</strong> of all researchers.</p>
-<h2><span>04</span>Conclusion: the innovation gain from gap closure</h2>
+<h2><span>04</span>Conclusion<small class="subtitle">the innovation gain from gap closure</small></h2>
 <p class="takeaway">Half closure raises innovation by <strong>0.394%</strong> and full closure by <strong>0.788%</strong> relative to unequal adoption.</p>
 <p>SQ2 traces how these extra ideas raise productivity and output over time.</p>
 </main>
@@ -232,6 +233,7 @@ main{max-width:900px;padding:44px 4% 50px}.reading{max-width:none}h1{font-size:c
 main{max-width:1000px;margin:auto;padding:42px clamp(18px,5vw,60px) 52px}
 main header{color:#0867a6;font:700 12px system-ui;letter-spacing:1.8px}
 main h1{max-width:810px;color:#172e49;font:normal clamp(29px,4vw,41px)/1.16 Georgia,serif;margin:18px 0 30px;text-wrap:balance}
+main h2 .subtitle{display:block;margin-top:5px;font:400 clamp(15px,1.3vw,17px)/1.4 var(--sans);letter-spacing:normal;color:var(--muted);text-wrap:pretty}
 main h2{color:#172e49;font:normal clamp(23px,3vw,30px)/1.25 Georgia,serif}
 .reading{max-width:none}
 .reading p{font:16px/1.7 system-ui;color:#303b49}
@@ -302,12 +304,12 @@ main .structural input{display:block}
 <h1>From innovation gains to aggregate productivity and transitional growth</h1>
 <button type="button" id="jump">Explore the model ↓</button>
 <div class="reading">
-<h2><em>01</em> Transmission from ideas to output</h2>
+<h2><em>01</em>Transmission<small class="subtitle">from ideas to output</small></h2>
 <p>SQ1’s innovation gain G<sub>I</sub> changes research productivity. With research employment rL, knowledge evolves as follows.</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>M</mi><mi>c</mi></msub><mo>=</mo><msub><mi>M</mi><mi>U</mi></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>G</mi><mi>I</mi></msub><mn>100</mn></mfrac><mo>)</mo></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mi>c</mi></msub><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><msub><mi>M</mi><mi>c</mi></msub><msup><msub><mi>A</mi><mi>c</mi></msub><mi>φ</mi></msup><mi>r</mi><mi>L</mi></mrow></math></div>
 <p>Additional ideas accumulate into knowledge A, raising final-goods total factor productivity (TFP). Higher output induces investment and capital accumulation.</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Y</mi><mo>=</mo><msup><mi>K</mi><mi>α</mi></msup><msup><mrow><mo>(</mo><mi>A</mi><msub><mi>L</mi><mi>Y</mi></msub><mo>)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></msup><mo>;</mo><msub><mi>L</mi><mi>Y</mi></msub><mo>=</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo>)</mo></mrow><mi>L</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">TFP</mi><mo>=</mo><msup><mi>A</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></msup><mo>;</mo><mover accent="true"><mi>K</mi><mo>˙</mo></mover><mo>=</mo><mi>s</mi><mi>Y</mi><mo>−</mo><mi>δ</mi><mi>K</mi></mrow></math></div>
-<h2><em>02</em> Productivity and growth over time</h2>
+<h2><em>02</em>Productivity and growth<small class="subtitle">over time</small></h2>
 <p>Log-differentiating output per worker gives its growth rate. Define <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mfrac><mover accent="true"><mi>A</mi><mo>˙</mo></mover><mi>A</mi></mfrac></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>y</mi></msub><mo>=</mo><mfrac><mover accent="true"><mi>y</mi><mo>˙</mo></mover><mi>y</mi></mfrac></mrow></math>:</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>k</mi><mi>α</mi></msup><msup><mrow><mo>[</mo><mi>A</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></msup><mo>;</mo><mi>k</mi><mo>=</mo><mfrac><mi>K</mi><mi>L</mi></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>g</mi><mi>y</mi></msub><mo>=</mo><mi>α</mi><mrow><mo>(</mo><mfrac><mover accent="true"><mi>K</mi><mo>˙</mo></mover><mi>K</mi></mfrac><mo>−</mo><mi>n</mi><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><mo>)</mo></mrow><msub><mi>g</mi><mi>A</mi></msub></mrow></math></div>
 <p>With identical labour paths, the reform’s output gap decomposes exactly into knowledge and capital contributions.</p>
@@ -315,7 +317,7 @@ main .structural input{display:block}
 <p>All scenarios start on a common pre-AI balanced growth path. Idea production jumps, but knowledge and capital stocks cannot: output growth rises immediately, not its level. Under the central calibration, full closure raises output per worker relative to unequal adoption by <strong>0.116%</strong>, <strong>0.236%</strong> and <strong>0.569%</strong> after 10, 20 and 50 years.</p>
 <p>Additional growth initially rises as capital accumulation reinforces technology gains, then declines as diminishing returns to knowledge weaken the growth impulse. Capital’s share of the log output gain rises from <strong>10%</strong> at year 10 to <strong>25%</strong> at year 50, reflecting investment induced by higher productivity.</p>
 <p><a href="#ref8">Bloom et al. (2020)</a> document declining research productivity. Yet randomised AI access increased social-science project starts by 14% without detectable gains in papers submitted or posted, or assessed quality, over six months (<a href="#ref4">Lyttelton et al., 2026b</a>). <a href="#ref9">Acemoglu (2025)</a> cautions against extrapolating task efficiency to aggregate gains. These are conditional simulations, not causal GDP forecasts.</p>
-<h2 id="experiment" tabindex="-1"><em>03</em> Interactive experiment · productivity and capital</h2>
+<h2 id="experiment" tabindex="-1"><em>03</em>Interactive experiment<small class="subtitle">productivity and capital</small></h2>
 <p>Compare output, TFP and growth against no AI. Decomposition splits the log output gain over unequal adoption into technology and capital contributions.</p>
 </div>
 <article>
@@ -477,6 +479,7 @@ th:first-child{text-align:left}thead{background:#f5f8fc}
 main{max-width:1000px;margin:auto;padding:42px clamp(18px,5vw,60px) 52px}
 main header{color:#0867a6;font:700 12px system-ui;letter-spacing:1.8px}
 main h1{max-width:810px;color:#172e49;font:normal clamp(29px,4vw,41px)/1.16 Georgia,serif;margin:18px 0 30px;text-wrap:balance}
+main h2 .subtitle{display:block;margin-top:5px;font:400 clamp(15px,1.3vw,17px)/1.4 var(--sans);letter-spacing:normal;color:var(--muted);text-wrap:pretty}
 main h2{color:#172e49;font:normal clamp(23px,3vw,30px)/1.25 Georgia,serif}
 .reading{max-width:none}
 .reading p{font:16px/1.7 system-ui;color:#303b49}
@@ -549,7 +552,7 @@ main .reading a{color:var(--blue);text-underline-offset:3px}
 <h1>The long-run level effect of closing the gender gap in AI adoption</h1>
 <button type="button" id="jump">Explore the model ↓</button>
 <div class="reading">
-<h2><em>01</em> Theoretical derivation</h2>
+<h2><em>01</em>Theoretical derivation<small class="subtitle">the balanced growth rate</small></h2>
 <p>After the one-off reform, the multiplier M is constant (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mover><mi>M</mi><mo accent="true">̇</mo></mover><mi>M</mi></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\dot M}{M}=0</annotation></semantics></math> after reform). The research labour share r stays fixed, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mover><mi>L</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><msub><mi>L</mi><mi>A</mi></msub></mfrac><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\frac{\dot L_A}{L_A}=n</annotation></semantics></math>. Knowledge grows at the rate</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mfrac><mover><mi>A</mi><mo accent="true">̇</mo></mover><mi>A</mi></mfrac><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>M</mi><msup><mi>A</mi><mrow><mi>φ</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>L</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">g_A=\frac{\dot A}{A}=\theta_0 M A^{\varphi-1} L_A</annotation></semantics></math></div>
 <p>Taking logs and differentiating with respect to time gives</p>
@@ -557,7 +560,7 @@ main .reading a{color:var(--blue);text-underline-offset:3px}
 <p>Under diminishing returns to knowledge accumulation, φ &lt; 1 (<a href="#ref3">Jones, 1995</a>; cf. <a href="#ref8">Bloom et al., 2020</a>). On the balanced growth path (BGP), knowledge growth is constant. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>g</mi><mo accent="true">̇</mo></mover><mi>A</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot g_A=0</annotation></semantics></math> gives</p>
 <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>A</mi><mo>*</mo></msubsup><mo>=</mo><msubsup><mi>g</mi><mi>y</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g_A^*=g_y^*=\frac{n}{1-\varphi}</annotation></semantics></math></div>
 <p>With positive β, closing the gap temporarily accelerates growth. A higher knowledge stock permanently raises output per worker at the same balanced growth rate.</p>
-<h2 id="section02"><em>02</em> Quantifying the permanent gain</h2>
+<h2 id="section02"><em>02</em>Quantifying the permanent gain<small class="subtitle">magnitude and timing</small></h2>
 <p>Beyond the standard level effect, we quantify the magnitude and timing of gains from closing the gender AI adoption gap.</p>
 <p>Integrating over time gives</p>
 <div class="eq sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mi>t</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></msup><mo>=</mo><msubsup><mi>A</mi><mn>0</mn><mrow><mn>1</mn><mo>−</mo><mi>φ</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">A(t)^{1-\varphi}=A_0^{1-\varphi}</annotation></semantics></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>+</mo><mrow><mo lspace="0" rspace="0" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>φ</mi><mo lspace="0" rspace="0" stretchy="true" form="postfix">)</mo></mrow><msub><mi>θ</mi><mn>0</mn></msub><mi>M</mi><mi>r</mi><msub><mi>L</mi><mn>0</mn></msub><mfrac><mrow><msup><mi>e</mi><mrow><mi>n</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">{}+(1-\varphi)\theta_0 M r L_0 \frac{e^{nt}-1}{n}</annotation></semantics></math></div>
@@ -569,7 +572,7 @@ main .reading a{color:var(--blue);text-underline-offset:3px}
 <table><caption>How quickly does the gain accrue? Full closure at the default calibration</caption>
 <thead><tr><th>Years after reform</th><th>Output gain per worker</th><th>Share of permanent gain</th></tr></thead>
 <tbody id="milestones"></tbody></table>
-<h2 id="experiment" tabindex="-1"><em>03</em> Interactive experiment · convergence</h2><p>Compare reform with unequal adoption. Panel A shows the temporary growth response. Panel B tracks convergence towards the permanent gain.</p>
+<h2 id="experiment" tabindex="-1"><em>03</em>Interactive experiment<small class="subtitle">convergence</small></h2><p>Compare reform with unequal adoption. Panel A shows the temporary growth response. Panel B tracks convergence towards the permanent gain.</p>
 </div>
 <article>
 <div class="row"><label for="c">Share of the adoption gap closed</label><output id="closure"></output></div>
