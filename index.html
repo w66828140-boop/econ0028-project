@@ -129,7 +129,6 @@ a,strong{color:var(--blue)}
 #menu summary{background:transparent;border:0;padding-right:0}
 .cover{background:none;border:0;overflow:visible}
 .cover-inner{display:grid;grid-template-columns:minmax(0,3.18fr) minmax(0,1fr);gap:30px 5%;padding-block:20px 18px;align-items:end}
-#introduction{scroll-margin-top:70px}
 .cover .eyebrow,.cover .meta{color:var(--muted);font:var(--mono);letter-spacing:.055em;margin:0}
 .cover h1{color:var(--ink);font:820 clamp(38px,4.1vw,56px)/1.12 var(--sans);letter-spacing:-.055em;margin:20px 0 28px}
 .cover .abstract{font:clamp(18px,1.5vw,21px)/1.55 var(--serif);color:var(--ink);letter-spacing:0;margin:0 0 22px}
@@ -175,11 +174,11 @@ a,strong{color:var(--blue)}
 <a href="#sq1">SQ1<span>&nbsp; Innovation</span></a>
 <a href="#sq2">SQ2<span>&nbsp; Growth</span></a>
 <a href="#sq3">SQ3<span>&nbsp; Level effect</span></a>
-<details id="menu"><summary>Contents <svg width="11" height="7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="#introduction">Introduction</a><a href="#model">Model and calibration</a><a href="#sq1">SQ1 · Innovation flow</a><a href="#sq2">SQ2 · Transitional growth and productivity</a><a href="#sq3">SQ3 · Long-run level effect</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a><a href="#technical">Technical notes</a><a href="#experiments">Suggested experiments</a><a href="#sources">References</a><a href="#ai-use">AI Use Statement</a></div></details>
+<details id="menu"><summary>Contents <svg width="11" height="7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="#introduction">Introduction</a><a href="#main-model">Main Model</a><a href="#model">Model and calibration</a><a href="#sq1">SQ1 · Innovation flow</a><a href="#sq2">SQ2 · Transitional growth and productivity</a><a href="#sq3">SQ3 · Long-run level effect</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a><a href="#technical">Technical notes</a><a href="#experiments">Suggested experiments</a><a href="#sources">References</a><a href="#ai-use">AI Use Statement</a></div></details>
 </div></nav></div>
 <div class="cover" id="top" tabindex="-1">
 <div class="cover-inner">
-<div class="lead" id="introduction" tabindex="-1">
+<div class="lead">
 <p class="eyebrow">ECON0028 ECONOMIC GROWTH · GROUP 6</p>
 <h1>Closing the gender gap <br>in AI adoption</h1>
 <p class="abstract">Among quantitative social scientists surveyed, 22% of men and 9% of women reported using coding agents regularly. What would happen if women’s adoption rose to the same rate? We trace the effects on the flow of new ideas, the growth of productivity and the long-run level of output per worker.</p>
@@ -188,7 +187,8 @@ a,strong{color:var(--blue)}
 <aside class="finding"><strong>1.58%</strong> higher GDP per worker in the long run under full gap closure, according to the baseline model. The long-run growth rate stays the same.</aside>
 <p class="guide"><b>About this page.</b> Compare four adoption scenarios in <a href="#sq1">SQ1</a>. In <a href="#sq2">SQ2</a> and <a href="#sq3">SQ3</a>, move the sliders to see how quickly output changes and how much of the gain persists. The results are illustrative model projections.</p>
 </div></div>
-<!-- Introduction placeholder: replace the opening overview with the group's final introduction. -->
+<section class="pending" id="introduction" tabindex="-1"><h2>Introduction</h2><p>To be added</p></section>
+<section class="pending" id="main-model" tabindex="-1"><h2>Main Model</h2><p>To be added</p></section>
 <section class="appendix" id="model" tabindex="-1">
 <h2>Model and calibration</h2>
 <p>We weight male and female adoption rates <i>a</i><sub>M</sub> and <i>a</i><sub>F</sub> by researcher shares, using the global female share <i>q</i> = 31.4% as a proxy (<a href="#ref2">UNESCO UIS, 2026</a>). Closing a fraction <i>c</i> ∈ [0, 1] of the gap raises female adoption while male adoption stays fixed.</p>
@@ -947,7 +947,7 @@ requestAnimationFrame(showSection);
  document.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
  });
- const parts=[...document.querySelectorAll('#introduction,body > section')];
+ const parts=[...document.querySelectorAll('body > section')];
  const links=[...document.querySelectorAll('#bar a[href^="#"]')];
  function highlight(){
    const bottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2;
