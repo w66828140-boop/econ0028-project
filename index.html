@@ -55,13 +55,13 @@ main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;colo
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
 main h1,main h2,main h3,main .chart-title{font-family:var(--sans);color:var(--ink);font-weight:790;letter-spacing:-.038em;text-wrap:balance}
-main h1{font-size:clamp(29px,3.1vw,42px);line-height:1.17;margin-block:14px 26px}
-main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(22px,2.15vw,29px);line-height:1.22}
+main h1{font-size:clamp(26px,2.65vw,34px);line-height:1.17;margin-block:14px 26px}
+main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(20px,1.9vw,24px);line-height:1.22}
 main h2 span,main h2 em{color:inherit;font:inherit;letter-spacing:inherit;margin:0 .28em 0 0}
 main h2 span:after,main h2 em:after{content:"."}
 main .reading p,main>p{color:var(--ink);font:var(--body);margin-block:16px 22px}
 main .eq{background:transparent;padding-block:16px;margin-block:12px 20px}
-main .eq math[display=block]{font-size:clamp(17px,1.8vw,22px)}
+main .eq math[display=block]{font-size:clamp(min(4.65vw,18px),1.55vw,20px)}
 main>article,main>.tablewrap{margin:28px auto 16px;background:white;border:1px solid var(--rule);border-radius:9px;box-shadow:none;padding:clamp(16px,2vw,28px);font:15px/1.52 var(--sans)}
 main>article{color:var(--ink)}
 main article h3,main article .chart-title{font:700 18px/1.35 var(--sans);letter-spacing:-.02em;color:var(--muted)}
@@ -100,10 +100,10 @@ main .structural input{display:block}
 }
 }
 
-:root{--ink:#152131;--muted:#566479;--rule:#d4dfed;--blue:#264fba;--paper:#f4f6f9;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Bitstream Charter","Times New Roman",serif;--code:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--body:clamp(18px,1.48vw,21px)/1.62 var(--serif);--mono:14px/1.5 var(--code);--measure:770px}
+:root{--ink:#152131;--muted:#566479;--rule:#d4dfed;--blue:#264fba;--paper:#f4f6f9;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Bitstream Charter","Times New Roman",serif;--code:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--body:clamp(17px,1.35vw,18px)/1.55 var(--serif);--mono:13px/1.5 var(--code);--measure:770px}
 .appendix{max-width:var(--measure);width:90%;margin:46px auto;scroll-margin-top:82px}
-.appendix>h2,.pending h2{font:780 25px/1.25 var(--sans);letter-spacing:-.035em;border:0;padding:0;color:var(--ink);margin:0 0 18px}
-.appendix details,.appendix details.sourcebox{border:none;border-top:1px solid var(--rule);margin:0;border-radius:0;padding:0;font:17px/1.6 var(--serif);overflow-wrap:anywhere}
+.appendix>h2,.pending h2{font:780 24px/1.25 var(--sans);letter-spacing:-.035em;border:0;padding:0;color:var(--ink);margin:0 0 18px}
+.appendix details,.appendix details.sourcebox{border:none;border-top:1px solid var(--rule);margin:0;border-radius:0;padding:0;font:16px/1.55 var(--serif);overflow-wrap:anywhere}
 .appendix summary,.appendix details[open]>summary{font:650 16px/1.4 var(--sans);padding:16px 0;background:none;color:var(--ink);border:0}
 .appendix summary:before{content:attr(data-sq);font:var(--mono);color:var(--blue);margin:0 14px 0 6px}
 .appendix summary small{font:inherit}
@@ -115,7 +115,7 @@ main .structural input{display:block}
 #sources li,#sources p{padding-left:1.5em;text-indent:-1.5em;margin:12px 0}
 .appendix .eq{position:relative}
 .appendix button.copy{display:block;margin:8px auto 0;color:var(--blue);border:none;cursor:pointer;background:none}
-.appendix .eq math{margin-block:8px;font-size:19px}
+.appendix .eq math{margin-block:8px;font-size:clamp(15px,3.85vw,19px)}
 .appendix .sum math{display:inline-block}
 @media screen{
 body{background:var(--paper);color:var(--ink)}
@@ -130,12 +130,12 @@ a,strong{color:var(--blue)}
 .cover-inner{display:grid;grid-template-columns:minmax(0,3.18fr) minmax(0,1fr);gap:30px 5%;padding-block:20px 18px;align-items:end}
 #introduction{scroll-margin-top:70px}
 .cover .eyebrow,.cover .meta{color:var(--muted);font:var(--mono);letter-spacing:.055em;margin:0}
-.cover h1{color:var(--ink);font:820 clamp(42px,4.65vw,66px)/1.12 var(--sans);letter-spacing:-.055em;margin:20px 0 28px}
-.cover .abstract{font:clamp(20px,1.68vw,24px)/1.52 var(--serif);color:var(--ink);letter-spacing:0;margin:0 0 22px}
+.cover h1{color:var(--ink);font:820 clamp(38px,4.1vw,56px)/1.12 var(--sans);letter-spacing:-.055em;margin:20px 0 28px}
+.cover .abstract{font:clamp(18px,1.5vw,21px)/1.55 var(--serif);color:var(--ink);letter-spacing:0;margin:0 0 22px}
 .cover .meta{letter-spacing:0}
-.finding{border-top:3px solid var(--blue);color:var(--muted);font:clamp(17px,1.35vw,20px)/1.5 var(--serif);padding-top:12px}
-.finding strong{display:block;font:830 clamp(52px,5.25vw,76px)/1.1 var(--sans);letter-spacing:-.055em;margin-bottom:14px}
-.cover .guide{background:#dfe8fa;padding:16px 20px;border-radius:6px;font:clamp(17px,1.32vw,19px)/1.55 var(--serif);color:var(--ink);letter-spacing:0;margin:0}
+.finding{border-top:3px solid var(--blue);color:var(--muted);font:clamp(16px,1.3vw,18px)/1.5 var(--serif);padding-top:12px}
+.finding strong{display:block;font:830 clamp(46px,4.75vw,66px)/1.1 var(--sans);letter-spacing:-.055em;margin-bottom:14px}
+.cover .guide{background:#dfe8fa;padding:16px 20px;border-radius:6px;font:clamp(16px,1.25vw,17px)/1.55 var(--serif);color:var(--ink);letter-spacing:0;margin:0}
 .guide b{font:750 .96em var(--sans)}
 .chapter{border:0}
 .chapter+.chapter{border-top:1px solid var(--rule)}
@@ -145,14 +145,14 @@ a,strong{color:var(--blue)}
  .cover-inner{grid-template-columns:1fr;gap:22px}
  .finding{display:flex;align-items:center;gap:20px;border-top-width:2px}
  .finding strong{margin:0;font-size:clamp(35px,7vw,50px)}
- .cover h1{font-size:clamp(32px,6.65vw,46px);margin:14px 0 20px}
+ .cover h1{font-size:clamp(30px,6vw,38px);margin:14px 0 20px}
  .cover-inner,#bar nav{width:90%}
 }
 @media(max-width:560px){
  :root{--mono:12px/1.55 var(--code)}
  .cover h1 br{display:none}
 
- .cover .abstract{font-size:19px}
+ .cover .abstract{font-size:18px}
  .finding{font-size:16px;gap:14px}
  .cover .guide{padding:14px}
 }
@@ -160,8 +160,8 @@ a,strong{color:var(--blue)}
 @media print{.appendix button.copy{display:none}.cover p,.finding{font:14px/1.5 Georgia;letter-spacing:0}.finding strong{margin-right:6px}}
 #model{font:var(--body);margin-bottom:0}
 #model .eq{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-evenly;gap:12px 28px}
-#model .eq math{margin:0;font-size:clamp(16px,1.6vw,20px)}
-#sources summary{font:780 25px/1.25 var(--sans);letter-spacing:-.035em}
+#model .eq math{margin:0;font-size:clamp(18px,1.55vw,20px)}
+#sources summary{font:780 24px/1.25 var(--sans);letter-spacing:-.035em}
 #sources summary:before{display:none}
 #sources li{scroll-margin-top:72px}
 .appendix summary[data-sq]:before{white-space:nowrap}
@@ -250,13 +250,13 @@ main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;colo
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
 main h1,main h2,main h3,main .chart-title{font-family:var(--sans);color:var(--ink);font-weight:790;letter-spacing:-.038em;text-wrap:balance}
-main h1{font-size:clamp(29px,3.1vw,42px);line-height:1.17;margin-block:14px 26px}
-main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(22px,2.15vw,29px);line-height:1.22}
+main h1{font-size:clamp(26px,2.65vw,34px);line-height:1.17;margin-block:14px 26px}
+main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(20px,1.9vw,24px);line-height:1.22}
 main h2 span,main h2 em{color:inherit;font:inherit;letter-spacing:inherit;margin:0 .28em 0 0}
 main h2 span:after,main h2 em:after{content:"."}
 main .reading p,main>p{color:var(--ink);font:var(--body);margin-block:16px 22px}
 main .eq{background:transparent;padding-block:16px;margin-block:12px 20px}
-main .eq math[display=block]{font-size:clamp(17px,1.8vw,22px)}
+main .eq math[display=block]{font-size:clamp(min(4.65vw,18px),1.55vw,20px)}
 main>article,main>.tablewrap{margin:28px auto 16px;background:white;border:1px solid var(--rule);border-radius:9px;box-shadow:none;padding:clamp(16px,2vw,28px);font:15px/1.52 var(--sans)}
 main>article{color:var(--ink)}
 main article h3,main article .chart-title{font:700 18px/1.35 var(--sans);letter-spacing:-.02em;color:var(--muted)}
@@ -490,13 +490,13 @@ main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;colo
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
 main h1,main h2,main h3,main .chart-title{font-family:var(--sans);color:var(--ink);font-weight:790;letter-spacing:-.038em;text-wrap:balance}
-main h1{font-size:clamp(29px,3.1vw,42px);line-height:1.17;margin-block:14px 26px}
-main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(22px,2.15vw,29px);line-height:1.22}
+main h1{font-size:clamp(26px,2.65vw,34px);line-height:1.17;margin-block:14px 26px}
+main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(20px,1.9vw,24px);line-height:1.22}
 main h2 span,main h2 em{color:inherit;font:inherit;letter-spacing:inherit;margin:0 .28em 0 0}
 main h2 span:after,main h2 em:after{content:"."}
 main .reading p,main>p{color:var(--ink);font:var(--body);margin-block:16px 22px}
 main .eq{background:transparent;padding-block:16px;margin-block:12px 20px}
-main .eq math[display=block]{font-size:clamp(17px,1.8vw,22px)}
+main .eq math[display=block]{font-size:clamp(min(4.65vw,18px),1.55vw,20px)}
 main>article,main>.tablewrap{margin:28px auto 16px;background:white;border:1px solid var(--rule);border-radius:9px;box-shadow:none;padding:clamp(16px,2vw,28px);font:15px/1.52 var(--sans)}
 main>article{color:var(--ink)}
 main article h3,main article .chart-title{font:700 18px/1.35 var(--sans);letter-spacing:-.02em;color:var(--muted)}
