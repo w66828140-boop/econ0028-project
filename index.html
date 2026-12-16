@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Closing the gender gap in AI adoption · ECON0028 Group 6</title>
+<title>Gender Barriers to AI Adoption and the Limits of AI-Driven Growth · ECON0028 Group 6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#202833;font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:900px;margin:auto;padding:44px 4% 50px}header{font:bold 12px system-ui;letter-spacing:2px;color:#185e98}h1{font:normal clamp(29px,4vw,42px)/1.15 Georgia,serif;margin:18px 0 30px}h2{font:normal clamp(23px,3vw,30px) Georgia,serif;border-top:1px solid #dfe4ea;margin:32px 0 14px;padding-top:18px}h2 span{font:600 14px system-ui;color:#264fba;margin-right:10px}p{margin:14px 0 20px}a,strong{color:#264fba}a{text-underline-offset:3px}.eq{text-align:center;overflow-x:auto;padding:8px 0;margin:10px 0 18px}math{font-family:"STIX Two Math","Cambria Math",math,serif;color:#172536}math[display=block]{font-size:clamp(18px,2.5vw,23px);min-width:max-content;margin:auto}.tablewrap{overflow:auto;border:1px solid #dedfdf;border-radius:12px;padding:8px 14px;margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:13px 8px;border-bottom:1px solid #e3e6eb;text-align:right;white-space:nowrap}th{font-weight:600;color:#213554;background:#f5f7fa}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}.full{background:#eef5fc}caption{font-size:13px;text-align:left;color:#59667b;padding:8px 0 14px}.note{font-size:13px;color:#59667b}.takeaway{font:normal 23px/1.5 Georgia,serif;border-left:3px solid #264fba;padding-left:17px;margin:24px 0}.refs{font-size:13px;color:#526077;padding-left:20px}.refs li{margin:10px 0}.sourcebox{margin-top:28px;border-top:1px solid #e3e6eb;padding-top:12px}.sourcebox h3{font-size:15px;margin:8px 0}sup a{font-size:12px;text-decoration:none}@media(max-width:560px){main{padding:22px 4%}.tablewrap{padding:6px}th,td{padding:10px 7px}.takeaway{font-size:21px}}@media print{main{max-width:none;padding:0}h1{font-size:30px}h2{break-after:avoid}.eq,.tablewrap,.takeaway{break-inside:avoid}.eq{overflow:visible}math[display=block]{font-size:18px}a{color:inherit}.tablewrap{border:0;padding:0}}h3{font-size:19px;color:#213554}h4{font-size:15px;margin:20px 0 8px}.sourcebox p{font-size:14px;line-height:1.8}.sourcebox .eq math{font-size:19px}sub,sup{font-size:.75em;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}math:not([display]){font-size:1em}h2{line-height:1.35}.refs{overflow-wrap:anywhere}details.sourcebox{padding:0;border:1px solid #dce3eb;border-radius:10px;margin-top:14px}summary{cursor:pointer;padding:16px 18px;font-size:16px;font-weight:600;color:#213554;list-style-position:inside}summary::marker{color:#264fba}summary:focus-visible{outline:2px solid #264fba;outline-offset:3px}details[open]>summary{border-bottom:1px solid #e3e6eb;background:#f6f8fb}.folder-content{padding:4px 20px 16px}.refs li:target{background:#eaf3fc;outline:2px solid #b8d5ee}h2+.eq{margin-top:16px}
 main{max-width:1000px;margin:auto;padding:42px clamp(18px,5vw,60px) 52px}
@@ -55,6 +55,7 @@ body{color:#303b49}
 main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;color:var(--ink);font:var(--body)}
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
+main h1 .research-question{display:block;margin-top:8px;font:italic 400 clamp(16px,1.5vw,19px)/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
 main h1,main h2,main h3,main .chart-title{font-family:var(--sans);color:var(--ink);font-weight:790;letter-spacing:-.038em;text-wrap:balance}
 main h1{font-size:clamp(26px,2.65vw,34px);line-height:1.17;margin-block:14px 26px}
 main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(20px,1.9vw,24px);line-height:1.22}
@@ -127,6 +128,9 @@ a,strong{color:var(--blue)}
 #bar nav{height:54px}
 .brand{font:var(--mono);color:var(--muted)!important}
 .brand svg{display:none}
+@media(max-width:1000px){.switch>a span{display:none}}
+#subquestions{margin-bottom:0}
+.appendix>h3{font:700 18px/1.35 var(--sans);letter-spacing:-.02em;margin:26px 0 8px;break-after:avoid}
 #menu summary{background:transparent;border:0;padding-right:0}
 .cover{background:none;border:0;overflow:visible}
 .cover-inner{display:grid;grid-template-columns:minmax(0,3.18fr) minmax(0,1fr);gap:30px 5%;padding-block:20px 18px;align-items:end}
@@ -224,16 +228,16 @@ function typesetMath(scope) {
 <div id="bar"><nav aria-label="Project navigation">
 <a href="#top" class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#82bcef" d="M1 15h6v10H1z"/><path fill="#257fcb" d="M10 8h6v17h-6z"/><path fill="#134675" d="M19 1h6v24h-6z"/></svg>ECON0028</a>
 <div class="switch">
-<a href="#sq1">SQ1<span>&nbsp; Innovation</span></a>
-<a href="#sq2">SQ2<span>&nbsp; Growth</span></a>
-<a href="#sq3">SQ3<span>&nbsp; Level effect</span></a>
-<details id="menu"><summary>Contents <svg width="11" height="7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="#introduction">Introduction</a><a href="#main-model">Main Model</a><a href="#model">Model and calibration</a><a href="#sq1">SQ1 · Innovation flow</a><a href="#sq2">SQ2 · Transitional growth and productivity</a><a href="#sq3">SQ3 · Long-run level effect</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a><a href="#technical">Technical notes</a><a href="#experiments">Suggested experiments</a><a href="#ai-use">AI Use Statement</a><a href="#sources">References</a></div></details>
+<a href="#sq1">SQ1<span>&nbsp; Innovation Effect</span></a>
+<a href="#sq2">SQ2<span>&nbsp; Macroeconomic Transmission</span></a>
+<a href="#sq3">SQ3<span>&nbsp; Long-run Growth Effect</span></a>
+<details id="menu"><summary>Contents <svg width="11" height="7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div><a href="#introduction">1. Introduction &amp; Background</a><a href="#main-model">2. Main Model &amp; Assumptions</a><a href="#model">Model and calibration</a><a href="#subquestions">3. Sub-Questions</a><a href="#sq1">SQ1. Innovation Effect</a><a href="#sq2">SQ2. Macroeconomic Transmission</a><a href="#sq3">SQ3. Long-run Growth Effect</a><a href="#discussion">4. Discussion &amp; Policy Implications</a><a href="#conclusion">5. Conclusion</a><a href="#technical">Technical notes</a><a href="#experiments">Suggested experiments</a><a href="#ai-use">AI Use Statement</a><a href="#sources">References</a></div></details>
 </div></nav></div>
 <div class="cover" id="top" tabindex="-1">
 <div class="cover-inner">
 <div class="lead">
 <p class="eyebrow">ECON0028 ECONOMIC GROWTH · GROUP 6</p>
-<h1>Closing the gender gap <br>in AI adoption</h1>
+<h1>Gender Barriers to AI Adoption and the Limits of AI-Driven Growth</h1>
 <p class="abstract">Among quantitative social scientists surveyed, 22% of men and 9% of women reported using coding agents regularly. What would happen if women’s adoption rose to the same rate? We trace the effects on the flow of new ideas, the growth of productivity and the long-run level of output per worker.</p>
 <p class="meta">Main text (Introduction through Conclusion) · 1,491 words<br>Data: <a href="#ref1">Lyttelton et al. (2026a)</a> · <a href="#ref2">UNESCO UIS&nbsp;(2026)</a></p>
 </div>
@@ -241,14 +245,22 @@ function typesetMath(scope) {
 <p class="guide"><b>About this page.</b> Compare four adoption scenarios in <a href="#sq1">SQ1</a>. In <a href="#sq2">SQ2</a> and <a href="#sq3">SQ3</a>, move the sliders to see how quickly output changes and how much of the gain persists. The results are illustrative model projections.</p>
 </div></div>
 <section class="appendix" id="introduction" tabindex="-1">
-<h2>Introduction &amp; Background</h2>
+<h2>1. Introduction &amp; Background</h2>
+<h3>1.1 Background: AI and Economic Growth</h3>
 <p>Artificial intelligence (AI) is increasingly integrated into productive activities, assisting researchers in tasks ranging from hypothesis generation to data analysis. While AI may fundamentally transform the process of economic growth (Aghion et al., 2019), improvements in task-level productivity may translate into relatively modest aggregate economic gains (Acemoglu, 2024).</p>
-<p>The realisation of AI&#x27;s economic potential depends partly on the extent of its diffusion. We examine this channel through gender disparities in AI adoption among researchers. Mohammadi et al. (2026) find that female researchers are less likely to use generative AI frequently, while Chugunova et al. (2026) identify differences in AI familiarity as an important factor associated with adoption disparities. These findings suggest that gender-related barriers may contribute to uneven technology diffusion. Where such barriers discourage productive adoption, potential gains in research productivity and knowledge production may remain unrealised.</p>
+<h3>1.2 Research Puzzle: Potential vs. Realised Economic Gains</h3>
+<p>The realisation of AI&#x27;s economic potential depends partly on the extent of its diffusion. We examine this channel through gender disparities in AI adoption among researchers.</p>
+<h3>1.3 Motivation: Why Gender Barriers?</h3>
+<p>Mohammadi et al. (2026) find that female researchers are less likely to use generative AI frequently, while Chugunova et al. (2026) identify differences in AI familiarity as an important factor associated with adoption disparities. These findings suggest that gender-related barriers may contribute to uneven technology diffusion. Where such barriers discourage productive adoption, potential gains in research productivity and knowledge production may remain unrealised.</p>
+<h3>1.4 Research Approach and Central Argument</h3>
 <p>We extend Jones&#x27;s (1995) semi-endogenous growth model to quantify the potential economic gains from closing the gender gap in AI adoption. We argue that uneven adoption constrains the realisation of AI&#x27;s economic potential within our modelling framework. Reducing adoption disparities increases knowledge production and generates permanent gains in output per worker, although improved diffusion alone cannot permanently accelerate economic growth under our model assumptions.</p>
 </section>
 <section class="appendix" id="main-model" tabindex="-1">
-<h2>Main Model &amp; Assumptions</h2>
-<p>We extend Jones&#x27;s (1995) semi-endogenous growth model by incorporating heterogeneous AI adoption among researchers. Average research productivity for male and female researchers is given by:</p>
+<h2>2. Main Model &amp; Assumptions</h2>
+<h3>2.1 Model Choice</h3>
+<p>We extend Jones&#x27;s (1995) semi-endogenous growth model by incorporating heterogeneous AI adoption among researchers.</p>
+<h3>2.2 Model Adaptation</h3>
+<p>Average research productivity for male and female researchers is given by:</p>
 <div class="eq"><span class="tex display">\theta_M=\theta_0(1+\beta a_M)</span><span class="tex display">\theta_F=\theta_0(1+\beta a_F)</span></div>
 <p>where <span class="tex">\theta_0</span> denotes baseline research productivity, <span class="tex">\beta</span> the productivity premium from AI adoption, and <span class="tex">a_M</span> and <span class="tex">a_F</span> the respective adoption rates. Let <span class="tex">q</span> denote the female share of researchers. The aggregate research productivity multiplier is:</p>
 <div class="eq"><span class="tex display">M=1+\beta[(1-q)a_M+qa_F]</span></div>
@@ -257,6 +269,7 @@ function typesetMath(scope) {
 <p>where <span class="tex">A^\varphi</span> is the existing knowledge stock, <span class="tex">\varphi</span> is the elasticity of knowledge production with respect to existing knowledge, and <span class="tex">L_A</span> the research labour force.</p>
 <p>Knowledge accumulation raises aggregate output and induces further capital accumulation through:</p>
 <div class="eq"><span class="tex display">Y=K^\alpha(AL_Y)^{1-\alpha}</span><span class="tex display">\dot K=sY-\delta K</span></div>
+<h3>2.3 Key Assumptions</h3>
 <p>To isolate the adoption channel, we assume identical baseline research productivity and AI productivity premiums across genders. Gap closure is modelled as a permanent increase in female adoption, holding male adoption constant. Labour allocation, population growth and knowledge elasticity <span class="tex">\varphi&lt;1</span> remain unchanged across scenarios. Adoption costs are excluded; our model therefore estimates potential gross economic gains.</p>
 </section>
 <section class="appendix" id="model" tabindex="-1">
@@ -269,9 +282,10 @@ function typesetMath(scope) {
 <p>Weighted adoption <span class="tex">\bar a</span> determines the research productivity multiplier <span class="tex">M</span>. Subscripts <span class="tex">U</span> and <span class="tex">c</span> denote unequal adoption and reform. We assume an AI productivity premium <span class="tex">\beta=0.2</span> and knowledge elasticity <span class="tex">\varphi=0.5</span>. The <a href="#calibration">shared notes</a> define the macroeconomic parameters.</p>
 <div class="eq"><span class="tex display">M_U=1+\beta[(1-q)a_M+q a_F]</span><span class="tex display">M_c=M_U+\beta q c(a_M-a_F)</span></div>
 </section>
+<section id="subquestions" class="appendix" tabindex="-1"><h2>3. Sub-Questions</h2></section>
 <!-- SQ1 -->
-<section class="chapter" id="sq1" tabindex="-1" aria-label="SQ1 · Innovation">
-<main><header>SQ1 &nbsp; / &nbsp; ECON0028 · GROUP 6</header><h1>How much additional innovation can closing the AI adoption gap generate?</h1><h2><span>01</span>Motivation<small class="subtitle">the question and evidence</small></h2>
+<section class="chapter" id="sq1" tabindex="-1" aria-label="SQ1. Innovation Effect">
+<main><header>SQ1 &nbsp; / &nbsp; ECON0028 · GROUP 6</header><h1>SQ1. Innovation Effect<small class="research-question">How does closing the gender gap in AI adoption affect knowledge production?</small></h1><h2><span>01</span>Motivation<small class="subtitle">the question and evidence</small></h2>
 <p>The first step is to quantify the additional flow of new ideas generated by narrowing this adoption gap. We compare partial and full closure through higher female adoption, holding male adoption fixed.</p>
 <h2 id="sq1-mechanism"><span>02</span>Mechanism<small class="subtitle">from adoption to additional innovation</small></h2>
 <p>The Main Model introduces AI adoption into a knowledge-production framework (<a href="#ref3">Jones, 1995</a>). With existing knowledge and each group’s researcher numbers fixed, and a common productivity premium from AI use, the flow of new knowledge is <span class="tex">\dot A</span>:</p>
@@ -292,7 +306,7 @@ function typesetMath(scope) {
 </section>
 
 <!-- SQ2 -->
-<section class="chapter" id="sq2" tabindex="-1" aria-label="SQ2 · Transitional growth">
+<section class="chapter" id="sq2" tabindex="-1" aria-label="SQ2. Macroeconomic Transmission">
 
 <div data-sq2 lang="en"><template>
 <style>
@@ -326,6 +340,7 @@ main details a{color:#264fba}
 main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;color:var(--ink);font:var(--body)}
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
+main h1 .research-question{display:block;margin-top:8px;font:italic 400 clamp(16px,1.5vw,19px)/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
 main h1,main h2,main h3,main .chart-title{font-family:var(--sans);color:var(--ink);font-weight:790;letter-spacing:-.038em;text-wrap:balance}
 main h1{font-size:clamp(26px,2.65vw,34px);line-height:1.17;margin-block:14px 26px}
 main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(20px,1.9vw,24px);line-height:1.22}
@@ -375,7 +390,7 @@ main .structural input{display:block}
 </style>
 <main>
 <header>SQ2 &nbsp; / &nbsp; ECON0028 · GROUP 6</header>
-<h1>From innovation gains to aggregate productivity and transitional growth</h1>
+<h1>SQ2. Macroeconomic Transmission<small class="research-question">How do improvements in research productivity translate into aggregate economic gains?</small></h1>
 <button type="button" id="jump">Explore the model ↓</button>
 <div class="reading">
 <h2><em>01</em>Transmission<small class="subtitle">from ideas to output</small></h2>
@@ -498,7 +513,7 @@ let lastWidth=$('plot').clientWidth;new ResizeObserver(()=>{const w=$('plot').cl
 </section>
 
 <!-- SQ3 -->
-<section class="chapter" id="sq3" tabindex="-1" aria-label="SQ3 · Long-run output">
+<section class="chapter" id="sq3" tabindex="-1" aria-label="SQ3. Long-run Growth Effect">
 
 <div data-sq3 lang="en"><template>
 <style>
@@ -578,6 +593,7 @@ main details a{color:#264fba}
 main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;color:var(--ink);font:var(--body)}
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
+main h1 .research-question{display:block;margin-top:8px;font:italic 400 clamp(16px,1.5vw,19px)/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
 main h1,main h2,main h3,main .chart-title{font-family:var(--sans);color:var(--ink);font-weight:790;letter-spacing:-.038em;text-wrap:balance}
 main h1{font-size:clamp(26px,2.65vw,34px);line-height:1.17;margin-block:14px 26px}
 main h2{border:0;margin-block:42px 16px;padding:0;font-size:clamp(20px,1.9vw,24px);line-height:1.22}
@@ -629,7 +645,7 @@ main .reading a{color:var(--blue);text-underline-offset:3px}
 </style>
 <main>
 <header>SQ3 &nbsp; / &nbsp; ECON0028 · GROUP 6<button type="button" id="reset">↺ Reset</button></header>
-<h1>The long-run level effect of closing the gender gap in AI adoption</h1>
+<h1>SQ3. Long-run Growth Effect<small class="research-question">Does closing the gender gap generate a permanent level effect or growth rate effect?</small></h1>
 <button type="button" id="jump">Explore the model ↓</button>
 <div class="reading">
 <h2><em>01</em>Theoretical derivation<small class="subtitle">the balanced growth rate</small></h2>
@@ -974,14 +990,21 @@ requestAnimationFrame(showSection);
 
 </section>
 <section class="appendix" id="discussion" tabindex="-1">
-<h2>Discussion and policy</h2>
+<h2>4. Discussion &amp; Policy Implications</h2>
+<h3>4.1 Direct Economic Gains: Realising AI's Potential</h3>
 <p>An important implication of our model is that gender equality in AI adoption has no independent productivity effect: because adoption enters through a weighted average, any distribution yielding the same average produces identical outcomes. The case for targeting female researchers therefore depends on whether they face additional, removable barriers.</p>
-<p>Under our baseline calibration, raising female adoption to male levels increases long-run output per worker by 1.58%. This permanent level gain accrues slowly, driven mainly by knowledge accumulation: only 15% of the gain is realised after 20 years and 61% after a century. Even universal adoption leaves long-run growth unchanged under our model assumptions.</p>
-<p>Our results depend on parameter choices and the representativeness of adoption data. The simulated adjustment speed depends on the calibrated growth parameters, so the reported horizons represent conditional scenarios rather than empirical forecasts. If unequal adoption affects career progression or research funding, it could distort talent allocation and impose further economic costs, consistent with the mechanism studied by Hsieh et al. (2019). Such feedback effects remain outside our framework.</p>
+<p>Under our baseline calibration, raising female adoption to male levels increases long-run output per worker by 1.58%. This permanent level gain accrues slowly, driven mainly by knowledge accumulation: only 15% of the gain is realised after 20 years and 61% after a century.</p>
+<h3>4.2 Limits of AI-Driven Growth</h3>
+<p>Even universal adoption leaves long-run growth unchanged under our model assumptions.</p>
+<h3>4.3 Indirect Economic Costs: Inequality Amplification</h3>
+<p>If unequal adoption affects career progression or research funding, it could distort talent allocation and impose further economic costs, consistent with the mechanism studied by Hsieh et al. (2019). Such feedback effects remain outside our framework.</p>
+<h3>4.4 Critical Evaluation and Limitations</h3>
+<p>Our results depend on parameter choices and the representativeness of adoption data. The simulated adjustment speed depends on the calibrated growth parameters, so the reported horizons represent conditional scenarios rather than empirical forecasts.</p>
+<h3>4.5 Policy Recommendation</h3>
 <p>Targeted AI training may be justified where differences in AI familiarity reflect removable barriers (Chugunova et al., 2026). However, the observed gap alone cannot establish inefficient under-adoption. Policy evaluation requires causal evidence on adoption barriers and heterogeneous productivity returns, alongside a comparison of implementation costs with benefits accruing over the transition.</p>
 </section>
 <section class="appendix" id="conclusion" tabindex="-1">
-<h2>Conclusion</h2>
+<h2>5. Conclusion</h2>
 <p>Uneven AI adoption may constrain AI&#x27;s economic potential. Under our baseline calibration, closing the gender gap raises initial idea production by 0.788%, generating a permanent 1.58% gain in output per worker, with only 15% materialising within 20 years. However, long-run growth is unchanged, and permanent acceleration requires changes beyond the adoption channel.</p>
 </section>
 <section class="appendix" id="technical"><details><summary>Technical Notes <small class="count-note">not in word count</small></summary><details class="sourcebox"><summary data-sq="SQ1">Innovation flow and measurement</summary><div class="folder-content"><h4>1. Innovation flow and marginal effects</h4><p><span class="tex">A</span> is the existing knowledge stock; <span class="tex">\dot A</span> is new knowledge per unit of time; <span class="tex">\Delta\dot A</span> is the scenario-induced change in that flow. <span class="tex">L_A</span> denotes researcher numbers and <span class="tex">L_{A,F}=qL_A</span> female researcher numbers. <span class="tex">\theta_0</span> denotes baseline research productivity.</p><div class="eq"><span class="tex display">\frac{\partial\dot A}{\partial a_F}=\theta_0\beta A^\varphi L_{A,F}=\theta_0\beta A^\varphi qL_A</span></div><p>The derivative measures the marginal response of innovation flow to female adoption. A one-percentage-point increase implies <span class="tex">\Delta a_F=0.01</span>. Linearity in adoption makes the following finite-change expression exact at fixed <span class="tex">A</span> and researcher numbers:</p><div class="eq"><span class="tex display">\Delta\dot A=\frac{\partial\dot A}{\partial a_F}\Delta a_F=\theta_0\beta A^\varphi L_A q c(a_M-a_F)</span></div><h4>2. Closure fractions and comparison bases</h4><p>The no-AI scenario sets both adoption rates to zero to anchor the idea index. The other three rows hold male adoption fixed and compare degrees of gap closure. The closure fraction <span class="tex">c</span> defines the scenario; how an intervention achieves that fraction requires separate evaluation.</p><p>The common factor <span class="tex">\theta_0 A^\varphi L_A</span> cancels from the relative innovation gain. The idea index sets no AI to 100, whereas percentage changes use unequal adoption as their denominator. Full closure adds 0.8164 index points: <span class="tex">100\times\frac{0.8164}{103.5836}=0.7882\%</span>. A negative sign indicates innovation below the unequal-adoption baseline.</p><h4>3. Evidence and interpretation</h4><p><strong>Adoption gaps and productivity.</strong> <a href="#ref5">Chugunova et al. (2026)</a> associate AI familiarity with adoption differences among researchers. <a href="#ref6">Tang et al. (2025)</a> report gender differences in research-output responses following generative AI. <a href="#ref7">Noy and Zhang (2023)</a> experimentally demonstrate improvements in professional writing-task speed and quality, supporting a task-level productivity channel.</p><p>Translating task efficiency into completed research remains uncertain. SQ2 discusses the <a href="#ref4">randomised evidence</a> on this distinction.</p></div></details></details></section>
