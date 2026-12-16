@@ -164,10 +164,10 @@ a,strong{color:var(--blue)}
 #model .eq math{margin:0;font-size:clamp(18px,1.55vw,20px)}
 #ai-use h3{font:700 18px var(--sans);margin:18px 0 8px;break-after:avoid}
 #ai-use li{margin-bottom:12px}
-#technical>h2 .count-note,#ai-use summary .count-note{display:inline-block;margin-left:8px;color:var(--muted);font:400 14px/1.4 var(--code);letter-spacing:normal;white-space:nowrap}
-@media(max-width:440px){#technical>h2 .count-note,#ai-use summary .count-note{display:block;margin:4px 0 0;font-size:13px}}
-#ai-use summary,#sources summary{font:780 24px/1.25 var(--sans);letter-spacing:-.035em}
-#ai-use summary:before,#sources summary:before{display:none}
+#technical summary .count-note,#ai-use summary .count-note{display:inline-block;margin-left:8px;color:var(--muted);font:400 14px/1.4 var(--code);letter-spacing:normal;white-space:nowrap}
+@media(max-width:440px){#technical summary .count-note,#ai-use summary .count-note{display:block;margin:4px 0 0;font-size:13px}}
+:is(#technical,#experiments,#ai-use,#sources)>details>summary{font:780 24px/1.25 var(--sans);letter-spacing:-.035em}
+:is(#technical,#experiments,#ai-use,#sources)>details>summary:before{display:none}
 #sources li{scroll-margin-top:72px}
 .appendix summary[data-sq]:before{white-space:nowrap}
 @media print{#model{font-size:14px}.appendix{width:100%}}
@@ -984,10 +984,10 @@ requestAnimationFrame(showSection);
 <h2>Conclusion</h2>
 <p>Uneven AI adoption may constrain AI&#x27;s economic potential. Under our baseline calibration, closing the gender gap raises initial idea production by 0.788%, generating a permanent 1.58% gain in output per worker, with only 15% materialising within 20 years. However, long-run growth is unchanged, and permanent acceleration requires changes beyond the adoption channel.</p>
 </section>
-<section class="appendix" id="technical"><h2>Technical Notes <small class="count-note">not in word count</small></h2><details class="sourcebox"><summary data-sq="SQ1">Innovation flow and measurement</summary><div class="folder-content"><h4>1. Innovation flow and marginal effects</h4><p><span class="tex">A</span> is the existing knowledge stock; <span class="tex">\dot A</span> is new knowledge per unit of time; <span class="tex">\Delta\dot A</span> is the scenario-induced change in that flow. <span class="tex">L_A</span> denotes researcher numbers and <span class="tex">L_{A,F}=qL_A</span> female researcher numbers. <span class="tex">\theta_0</span> denotes baseline research productivity.</p><div class="eq"><span class="tex display">\frac{\partial\dot A}{\partial a_F}=\theta_0\beta A^\varphi L_{A,F}=\theta_0\beta A^\varphi qL_A</span></div><p>The derivative measures the marginal response of innovation flow to female adoption. A one-percentage-point increase implies <span class="tex">\Delta a_F=0.01</span>. Linearity in adoption makes the following finite-change expression exact at fixed <span class="tex">A</span> and researcher numbers:</p><div class="eq"><span class="tex display">\Delta\dot A=\frac{\partial\dot A}{\partial a_F}\Delta a_F=\theta_0\beta A^\varphi L_A q c(a_M-a_F)</span></div><h4>2. Closure fractions and comparison bases</h4><p>The no-AI scenario sets both adoption rates to zero to anchor the idea index. The other three rows hold male adoption fixed and compare degrees of gap closure. The closure fraction <span class="tex">c</span> defines the scenario; how an intervention achieves that fraction requires separate evaluation.</p><p>The common factor <span class="tex">\theta_0 A^\varphi L_A</span> cancels from the relative innovation gain. The idea index sets no AI to 100, whereas percentage changes use unequal adoption as their denominator. Full closure adds 0.8164 index points: <span class="tex">100\times\frac{0.8164}{103.5836}=0.7882\%</span>. A negative sign indicates innovation below the unequal-adoption baseline.</p><h4>3. Evidence and interpretation</h4><p><strong>Adoption gaps and productivity.</strong> <a href="#ref5">Chugunova et al. (2026)</a> associate AI familiarity with adoption differences among researchers. <a href="#ref6">Tang et al. (2025)</a> report gender differences in research-output responses following generative AI. <a href="#ref7">Noy and Zhang (2023)</a> experimentally demonstrate improvements in professional writing-task speed and quality, supporting a task-level productivity channel.</p><p>Translating task efficiency into completed research remains uncertain. SQ2 discusses the <a href="#ref4">randomised evidence</a> on this distinction.</p></div></details></section>
-<section class="appendix" id="experiments"><h2>Suggested Experiments</h2>
+<section class="appendix" id="technical"><details><summary>Technical Notes <small class="count-note">not in word count</small></summary><details class="sourcebox"><summary data-sq="SQ1">Innovation flow and measurement</summary><div class="folder-content"><h4>1. Innovation flow and marginal effects</h4><p><span class="tex">A</span> is the existing knowledge stock; <span class="tex">\dot A</span> is new knowledge per unit of time; <span class="tex">\Delta\dot A</span> is the scenario-induced change in that flow. <span class="tex">L_A</span> denotes researcher numbers and <span class="tex">L_{A,F}=qL_A</span> female researcher numbers. <span class="tex">\theta_0</span> denotes baseline research productivity.</p><div class="eq"><span class="tex display">\frac{\partial\dot A}{\partial a_F}=\theta_0\beta A^\varphi L_{A,F}=\theta_0\beta A^\varphi qL_A</span></div><p>The derivative measures the marginal response of innovation flow to female adoption. A one-percentage-point increase implies <span class="tex">\Delta a_F=0.01</span>. Linearity in adoption makes the following finite-change expression exact at fixed <span class="tex">A</span> and researcher numbers:</p><div class="eq"><span class="tex display">\Delta\dot A=\frac{\partial\dot A}{\partial a_F}\Delta a_F=\theta_0\beta A^\varphi L_A q c(a_M-a_F)</span></div><h4>2. Closure fractions and comparison bases</h4><p>The no-AI scenario sets both adoption rates to zero to anchor the idea index. The other three rows hold male adoption fixed and compare degrees of gap closure. The closure fraction <span class="tex">c</span> defines the scenario; how an intervention achieves that fraction requires separate evaluation.</p><p>The common factor <span class="tex">\theta_0 A^\varphi L_A</span> cancels from the relative innovation gain. The idea index sets no AI to 100, whereas percentage changes use unequal adoption as their denominator. Full closure adds 0.8164 index points: <span class="tex">100\times\frac{0.8164}{103.5836}=0.7882\%</span>. A negative sign indicates innovation below the unequal-adoption baseline.</p><h4>3. Evidence and interpretation</h4><p><strong>Adoption gaps and productivity.</strong> <a href="#ref5">Chugunova et al. (2026)</a> associate AI familiarity with adoption differences among researchers. <a href="#ref6">Tang et al. (2025)</a> report gender differences in research-output responses following generative AI. <a href="#ref7">Noy and Zhang (2023)</a> experimentally demonstrate improvements in professional writing-task speed and quality, supporting a task-level productivity channel.</p><p>Translating task efficiency into completed research remains uncertain. SQ2 discusses the <a href="#ref4">randomised evidence</a> on this distinction.</p></div></details></details></section>
+<section class="appendix" id="experiments"><details><summary>Suggested Experiments</summary>
 <details><summary data-sq="SQ1">Comparing adoption scenarios</summary><p>Compare all four rows of <a href="#table1">Table 1</a>. Why is the no-AI index 100 while unequal adoption has zero gain? Compare the extra innovation from half and full closure.</p></details>
-<details><summary data-sq="SQ2">Investigating productivity transmission and capital accumulation</summary><p>Set full closure in <a href="#sq2">SQ2</a>. Compare TFP and output against no AI at years 0, 10, 20, 50 and 100. Switch to Growth rate and Decomposition to trace the capital contribution relative to unequal adoption. Test <span class="tex">\beta=0</span>, then reset and raise <span class="tex">\varphi</span>.</p></details></section>
+<details><summary data-sq="SQ2">Investigating productivity transmission and capital accumulation</summary><p>Set full closure in <a href="#sq2">SQ2</a>. Compare TFP and output against no AI at years 0, 10, 20, 50 and 100. Switch to Growth rate and Decomposition to trace the capital contribution relative to unequal adoption. Test <span class="tex">\beta=0</span>, then reset and raise <span class="tex">\varphi</span>.</p></details></details></section>
 <section class="appendix" id="ai-use" tabindex="-1">
 <details>
 <summary>AI Use Statement <small class="count-note">not in word count</small></summary>
@@ -1021,23 +1021,23 @@ requestAnimationFrame(showSection);
  typesetMath(document);
  const two=document.querySelector('[data-sq2]').shadowRoot;
  const three=document.querySelector('[data-sq3]').shadowRoot;
- const notes=document.getElementById('technical');
+ const notes=document.querySelector('#technical > details');
  function place(parent,node,label,first=false){
    node.querySelector('summary').dataset.sq=label;
-   if(first)parent.querySelector('h2').after(node);
+   if(first)parent.querySelector('summary').after(node);
    else parent.append(node);
  }
  place(notes,three.getElementById('calibration'),'Shared',true);
  place(notes,two.getElementById('validation').closest('details'),'SQ2');
  place(notes,three.getElementById('general'),'SQ3');
- place(document.getElementById('experiments'),three.getElementById('suggested'),'SQ3');
+ place(document.querySelector('#experiments > details'),three.getElementById('suggested'),'SQ3');
  function revealNote(){
    const target=document.getElementById(location.hash.slice(1));
    if(!target?.closest('.appendix'))return;
-   const folder=target.id==='ai-use' ? target.querySelector('details') : target.closest('details');
+   const folder=target.matches('#technical,#experiments,#ai-use') ? target.querySelector('details') : target.closest('details');
    if(!folder)return;
-   folder.open=true;
-   target.scrollIntoView({block:target===folder||target.id==='ai-use'?'start':'center'});
+   for(let el=folder;el;el=el.parentElement.closest('details')) el.open=true;
+   target.scrollIntoView({block:target===folder||target.matches('.appendix')?'start':'center'});
  }
  document.addEventListener('click',event=>{
    const link=event.composedPath().find(el=>el.matches?.('a[href^="#"]'));
