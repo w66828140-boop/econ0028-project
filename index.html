@@ -52,7 +52,9 @@ body{color:#303b49}
 
 @media screen{
 :host{background:transparent;color:var(--ink)}
-main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;color:var(--ink);font:var(--body)}
+main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:0;color:var(--ink);font:var(--body)}
+main>h1:first-child{margin-top:0}
+main>:last-child{margin-bottom:0}
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
 main h1 .research-question{display:block;margin-top:8px;font:italic 400 clamp(16px,1.5vw,19px)/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
@@ -93,7 +95,7 @@ main .structural .row,main .structural p,main .controls>*{grid-column:1/-1}
 main .structural label{min-width:0}
 main .structural input{display:block}
 @media(max-width:760px){
- main{width:90%;padding-block:32px}
+ main{width:90%}
  main>article,main>.tablewrap{width:100%;margin-inline:0;padding:12px}
  main article .structural,main article .controls{display:block}
  main h2{margin-top:30px}
@@ -141,7 +143,20 @@ a,strong{color:var(--blue)}
 .cover .guide{background:#dfe8fa;padding:16px 20px;border-radius:6px;font:clamp(16px,1.25vw,17px)/1.55 var(--serif);color:var(--ink);letter-spacing:0;margin:0}
 .guide b{font:750 .96em var(--sans)}
 .chapter{border:0}
-.chapter+.chapter{border-top:1px solid var(--rule)}
+/* The divider follows the reading column, even when charts extend beyond it. */
+body>section{--section-gap:clamp(24px,3vw,36px);margin-block:0;padding-bottom:var(--section-gap);scroll-margin-top:62px}
+body>section::before{content:"";display:block;border-top:1px solid #dfe4ea;margin:0 auto var(--section-gap)}
+body>.chapter::before{width:min(89%,var(--measure))}
+@media(max-width:760px){body>.chapter::before{width:90%}}
+body>.appendix>:last-child{margin-bottom:0}
+body>.appendix:has(>details){--section-gap:12px}
+body>.appendix>details{border-top:0}
+/* Show keyboard focus at the heading instead of outlining the full section. */
+body>section[tabindex="-1"]:focus{outline:none}
+body>section:focus-visible>h2,
+body>section:focus-visible>main>h1,
+body>section:focus-visible>div::part(chapter-title),
+body>section:focus-visible>details>summary{outline:2px solid var(--blue);outline-offset:4px}
 .pending{width:90%;max-width:var(--measure);padding:24px 0}
 .pending h2{margin:0}
 @media(max-width:850px){
@@ -325,7 +340,9 @@ main details a{color:#264fba}
 
 @media screen{
 :host{background:transparent;color:var(--ink)}
-main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;color:var(--ink);font:var(--body)}
+main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:0;color:var(--ink);font:var(--body)}
+main>h1:first-child{margin-top:0}
+main>:last-child{margin-bottom:0}
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
 main h1 .research-question{display:block;margin-top:8px;font:italic 400 clamp(16px,1.5vw,19px)/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
@@ -366,7 +383,7 @@ main .structural .row,main .structural p,main .controls>*{grid-column:1/-1}
 main .structural label{min-width:0}
 main .structural input{display:block}
 @media(max-width:760px){
- main{width:90%;padding-block:32px}
+ main{width:90%}
  main>article,main>.tablewrap{width:100%;margin-inline:0;padding:12px}
  main article .structural,main article .controls{display:block}
  main h2{margin-top:30px}
@@ -377,7 +394,7 @@ main .structural input{display:block}
 }
 </style>
 <main>
-<h1>SQ2: Macroeconomic Transmission<small class="research-question">How do improvements in research productivity translate into aggregate economic gains?</small></h1>
+<h1 part="chapter-title">SQ2: Macroeconomic Transmission<small class="research-question">How do improvements in research productivity translate into aggregate economic gains?</small></h1>
 <button type="button" id="jump">Explore the model ↓</button>
 <div class="reading">
 <h2><em>01</em>Transmission<small class="subtitle">from ideas to output</small></h2>
@@ -577,7 +594,9 @@ main details a{color:#264fba}
 
 @media screen{
 :host{background:transparent;color:var(--ink)}
-main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:44px 0 54px;color:var(--ink);font:var(--body)}
+main{width:min(89%,1180px);max-width:none;margin:0 auto;padding:0;color:var(--ink);font:var(--body)}
+main>h1:first-child{margin-top:0}
+main>:last-child{margin-bottom:0}
 main>:not(article,.tablewrap){max-width:var(--measure);margin-inline:auto}
 main header{font:var(--mono);letter-spacing:.08em;color:var(--muted)}
 main h1 .research-question{display:block;margin-top:8px;font:italic 400 clamp(16px,1.5vw,19px)/1.4 var(--sans);color:var(--muted);letter-spacing:normal}
@@ -618,7 +637,7 @@ main .structural .row,main .structural p,main .controls>*{grid-column:1/-1}
 main .structural label{min-width:0}
 main .structural input{display:block}
 @media(max-width:760px){
- main{width:90%;padding-block:32px}
+ main{width:90%}
  main>article,main>.tablewrap{width:100%;margin-inline:0;padding:12px}
  main article .structural,main article .controls{display:block}
  main h2{margin-top:30px}
@@ -631,7 +650,7 @@ main .structural input{display:block}
 main .reading a{color:var(--blue);text-underline-offset:3px}
 </style>
 <main>
-<h1>SQ3: Long-run Growth Effect<small class="research-question">Does closing the gender gap generate a permanent level effect or growth rate effect?</small></h1>
+<h1 part="chapter-title">SQ3: Long-run Growth Effect<small class="research-question">Does closing the gender gap generate a permanent level effect or growth rate effect?</small></h1>
 <div class="row"><button type="button" id="jump" style="width:auto">Explore the model ↓</button><button type="button" id="reset">↺ Reset</button></div>
 <div class="reading">
 <h2><em>01</em>Theoretical derivation<small class="subtitle">the balanced growth rate</small></h2>
