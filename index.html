@@ -530,6 +530,9 @@ em{font:600 14px system-ui;color:#264fba;margin-right:8px}
 #jump{background:white;border:1px solid #a6c8e4;color:#264fba;padding:11px 18px}#jump:hover{background:#eef7ff}
 @media print{#jump,#reset{display:none}article{break-inside:avoid}h2{break-after:avoid}}
 
+.chart-panels>div{display:flex;flex-direction:column;break-inside:avoid}
+.chart-panels .values{flex:1}
+@media print{.chart-panels .row small{font:13.3333px/22px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .controls{border-block:1px solid #dbe3ec;padding:14px 0;margin:12px 0}
 .controls label,.legend,.values{font-size:13px}
@@ -700,13 +703,15 @@ main .reading a{color:var(--blue);text-underline-offset:3px}
 </div>
 </div>
 <small id="note"></small>
-<div class="pair" style="margin-top:15px">
+<div class="pair chart-panels" style="margin-top:15px">
 <div><h3>A. Growth rate effect</h3><small>GDP per worker growth (% per year)</small>
 <svg id="growth" role="img" aria-label="Annual growth before and after reform"></svg>
-<div class="values" id="rates"></div></div>
+<div class="values" id="rates"></div>
+<div class="row" style="margin-top:12px"><small>Source: Own simulations based on the Group 6 model.</small></div></div>
 <div><h3>B. Level effect</h3><small id="levelUnit"></small>
 <svg id="level" role="img" aria-label="Log GDP per worker over time"></svg>
-<strong class="values" id="gapValue"></strong></div>
+<strong class="values" id="gapValue"></strong>
+<div class="row" style="margin-top:12px"><small>Source: Own simulations based on the Group 6 model.</small></div></div>
 </div>
 <div class="legend"><span>Baseline · 0% closure</span><span id="scenario"></span></div>
 <div class="row"><label for="year">Inspect year <strong id="selected"></strong></label></div>
