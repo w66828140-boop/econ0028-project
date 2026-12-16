@@ -186,6 +186,9 @@ body>section:focus-visible>details>summary{outline:2px solid var(--blue);outline
 :is(#technical,#experiments,#ai-use,#sources)>details>summary{font:780 24px/1.25 var(--sans);letter-spacing:-.035em}
 :is(#technical,#experiments,#ai-use,#sources)>details>summary:before{display:none}
 #sources li{scroll-margin-top:72px}
+#experiments summary[data-sq]::before{display:none}
+#experiments summary span{font:var(--mono);color:var(--blue);margin-left:6px}
+#experiments details details>p{break-inside:avoid}
 .appendix summary[data-sq]:before{white-space:nowrap}
 @media print{#model{font-size:14px}.appendix{width:100%}}
 
@@ -746,12 +749,10 @@ main .reading a{color:var(--blue);text-underline-offset:3px}
 <p><strong>Capital accumulation.</strong> Both scenarios share the same saving rate, depreciation rate, production technology and growth rate of effective labour. On the BGP, the capital-to-effective-labour ratio <span class="tex">\frac{K}{AL_Y}</span> is identical across scenarios, so long-run output per worker <span class="tex">y</span> scales proportionally with the knowledge stock <span class="tex">A</span>. Capital accumulation affects the transition but adds no independent long-run multiplier. The common growth trend cancels in the output ratio. Panel B therefore reports the relative output gain, <span class="tex">100\left(\frac{y_c}{y_U}-1\right)</span>, in simulation mode. For related reading on balanced growth paths, see <a href="#ref11">Trimborn (2018)</a>.</p>
 <p><strong>Sensitivity to the researcher share.</strong> Under full closure, using the Europe and Northern America share (<span class="tex">q=35.6\%</span>) instead of the global share (31.4%) raises the illustrative long-run gain from 1.58% to 1.80%, holding all other inputs fixed. See <a href="#ref2">UNESCO UIS (2026)</a> (2023 data).</p>
 </details>
-<details id="suggested"><summary>Investigating permanent level gains and convergence</summary>
-<ol>
-<li>Set <span class="tex">\beta=0.2</span> and <span class="tex">\varphi=0.5</span>. Move the gap closure slider from 0% to 100% to raise female adoption from 9% to 22%.</li>
-<li>In Actual simulation, compare the year 100 gain with the dashed long-run target. Extend the horizon to 500 years and inspect the growth gap.</li>
-<li>Compare half and full closure. Vary <span class="tex">\beta</span> and <span class="tex">\varphi</span> separately and check how the permanent gain and common growth rate respond.</li>
-</ol>
+<details id="suggested"><summary data-sq="SQ3"><span>Experiment 3 ·</span> Level versus growth effect (SQ3)</summary>
+<p><em>Settings:</em> β = 0.2, φ = 0.5. Move closure from 0% to 100%, set the horizon to 500 years, then vary φ.</p>
+<p><em>You should see:</em> The level gain is 0.97% at year 100 and converges to the 1.58% target, while growth returns to 2% (change in long-run growth: 0.00 pp). A higher φ raises both the permanent level gain and the common long-run growth rate.</p>
+<p><em>Why:</em> Long-run growth is determined by n and φ, not by the constant research productivity multiplier, so a one-off rise in adoption shifts the output level permanently but not the long-run growth rate. A higher φ strengthens knowledge amplification, increasing both the permanent level gain and the common long-run growth rate.</p>
 </details>
 
 </main>
@@ -1003,7 +1004,7 @@ requestAnimationFrame(showSection);
 <h2>Discussion and policy</h2>
 <p>An important implication of our model is that gender equality in AI adoption has no independent productivity effect: because adoption enters through a weighted average, any distribution yielding the same average produces identical outcomes. The case for targeting female researchers therefore depends on whether they face additional, removable barriers.</p>
 <p>Under our baseline calibration, raising female adoption to male levels increases long-run output per worker by 1.58%. This permanent level gain accrues slowly, driven mainly by knowledge accumulation: only 15% of the gain is realised after 20 years and 61% after a century. Even universal adoption leaves long-run growth unchanged under our model assumptions.</p>
-<p>Our results depend on parameter choices and the representativeness of adoption data. The simulated adjustment speed depends on the calibrated growth parameters, so the reported horizons represent conditional scenarios rather than empirical forecasts. If unequal adoption affects career progression or research funding, it could distort talent allocation and impose further economic costs, consistent with the mechanism studied by Hsieh et al. (2019). Such feedback effects remain outside our framework.</p>
+<p>Our results depend on parameter choices and the representativeness of adoption data. The simulated adjustment speed depends on the calibrated growth parameters, so the reported horizons represent conditional scenarios rather than empirical forecasts. If unequal adoption affects career progression or research funding, it could distort talent allocation and impose further economic costs, consistent with the mechanism studied by <a href="#ref13">Hsieh et al. (2019)</a>. Such feedback effects remain outside our framework.</p>
 <p>Targeted AI training may be justified where differences in AI familiarity reflect removable barriers (Chugunova et al., 2026). However, the observed gap alone cannot establish inefficient under-adoption. Policy evaluation requires causal evidence on adoption barriers and heterogeneous productivity returns, alongside a comparison of implementation costs with benefits accruing over the transition.</p>
 </section>
 <section class="appendix" id="conclusion" tabindex="-1">
@@ -1013,8 +1014,17 @@ requestAnimationFrame(showSection);
 <section class="appendix" id="technical"><details><summary>Technical Notes <small class="count-note">not in word count</small></summary><details class="sourcebox"><summary data-sq="SQ1">Innovation flow and measurement</summary><div class="folder-content"><h4>1. Innovation flow and marginal effects</h4><p><span class="tex">A</span> is the existing knowledge stock; <span class="tex">\dot A</span> is new knowledge per unit of time; <span class="tex">\Delta\dot A</span> is the scenario-induced change in that flow. <span class="tex">L_A</span> denotes researcher numbers and <span class="tex">L_{A,F}=qL_A</span> female researcher numbers. <span class="tex">\theta_0</span> denotes baseline research productivity.</p><div class="eq"><span class="tex display">\frac{\partial\dot A}{\partial a_F}=\theta_0\beta A^\varphi L_{A,F}=\theta_0\beta A^\varphi qL_A</span></div><p>The derivative measures the marginal response of innovation flow to female adoption. A one-percentage-point increase implies <span class="tex">\Delta a_F=0.01</span>. Linearity in adoption makes the following finite-change expression exact at fixed <span class="tex">A</span> and researcher numbers:</p><div class="eq"><span class="tex display">\Delta\dot A=\frac{\partial\dot A}{\partial a_F}\Delta a_F=\theta_0\beta A^\varphi L_A q c(a_M-a_F)</span></div><h4>2. Closure fractions and comparison bases</h4><p>The no-AI scenario sets both adoption rates to zero to anchor the idea index. The other three rows hold male adoption fixed and compare degrees of gap closure. The closure fraction <span class="tex">c</span> defines the scenario; how an intervention achieves that fraction requires separate evaluation.</p><p>The common factor <span class="tex">\theta_0 A^\varphi L_A</span> cancels from the relative innovation gain. The idea index sets no AI to 100, whereas percentage changes use unequal adoption as their denominator. Full closure adds 0.8164 index points: <span class="tex">100\times\frac{0.8164}{103.5836}=0.7882\%</span>. A negative sign indicates innovation below the unequal-adoption baseline.</p><h4>3. Evidence and interpretation</h4><p><strong>Adoption gaps and productivity.</strong> <a href="#ref5">Chugunova et al. (2026)</a> associate AI familiarity with adoption differences among researchers. <a href="#ref6">Tang et al. (2025)</a> report gender differences in research-output responses following generative AI. <a href="#ref7">Noy and Zhang (2023)</a> experimentally demonstrate improvements in professional writing-task speed and quality, supporting a task-level productivity channel.</p><p>Translating task efficiency into completed research remains uncertain. SQ2 discusses the <a href="#ref4">randomised evidence</a> on this distinction.</p></div></details></details></section>
 <section class="appendix" id="experiments"><details><summary>Suggested Experiments</summary>
 <p>All experiments share the same baseline calibration, but their interactive controls operate independently to allow separate sensitivity analyses.</p>
-<details><summary data-sq="SQ1">Comparing adoption scenarios</summary><p>Compare all four rows of <a href="#table1">Table 1</a>. Why is the no-AI index 100 while unequal adoption has zero gain? Compare the extra innovation from half and full closure.</p></details>
-<details><summary data-sq="SQ2">Investigating productivity transmission and capital accumulation</summary><p>Set full closure in <a href="#sq2">SQ2</a>. Compare TFP and output against no AI at years 0, 10, 20, 50 and 100. Switch to Growth rate and Decomposition to trace the capital contribution relative to unequal adoption. Test <span class="tex">\beta=0</span>, then reset and raise <span class="tex">\varphi</span>.</p></details></details></section>
+<details><summary data-sq="SQ1"><span>Experiment 1 ·</span> Comparing adoption scenarios (SQ1)</summary>
+<p><em>Settings:</em> Defaults. Compare the four rows of <a href="#table1">Table 1</a>, then half and full closure.</p>
+<p><em>You should see:</em> Gains over unequal adoption of +0.394% (half) and +0.788% (full).</p>
+<p><em>Why:</em> Idea production is linear in weighted adoption, so half closure gives half the gain. The index uses no AI as its base, while the gain uses unequal adoption.</p>
+</details>
+<details><summary data-sq="SQ2"><span>Experiment 2 ·</span> From ideas to output (SQ2)</summary>
+<p><em>Settings:</em> <a href="#sq2">Full closure</a>; read years 0, 10, 20, 50 and 100, then examine Decomposition. Set β = 0.</p>
+<p><em>You should see:</em> Gains over unequal adoption of 0% at year 0, then 0.116%, 0.236%, 0.569% and 0.969%, approaching 1.583%. Capital contributes about a quarter of the log gain at year 50. With β = 0, all gains vanish.</p>
+<p><em>Why:</em> Knowledge and capital are stocks that cannot jump. Extra ideas raise A, and higher output then raises investment. Without an AI productivity premium, higher adoption generates no additional research productivity gains.</p>
+</details>
+</details></section>
 <section class="appendix" id="ai-use" tabindex="-1">
 <details>
 <summary>AI Use Statement <small class="count-note">not in word count</small></summary>
@@ -1031,8 +1041,10 @@ requestAnimationFrame(showSection);
 </section>
 <section class="appendix" id="sources"><details id="references"><summary>References</summary><ul class="refs">
 <li id="ref9">Acemoglu, D. (2025) ‘The simple macroeconomics of AI’, <cite>Economic Policy</cite>, 40(121), pp. 13–58. <a href="https://doi.org/10.1093/epolic/eiae042">doi:10.1093/epolic/eiae042</a>.</li>
+<li id="ref12">Aldasoro, I., Armantier, O., Doerr, S., Gambacorta, L. and Oliviero, T. (2024) <cite>The gen AI gender gap</cite>. Bank for International Settlements. Available at: <a href="https://www.bis.org/publications/working-paper-1197-gen-ai-gender-gap">https://www.bis.org/publications/working-paper-1197-gen-ai-gender-gap</a> (Accessed: 16 December 2026).</li>
 <li id="ref8">Bloom, N., Jones, C.I., Van Reenen, J. and Webb, M. (2020) ‘Are ideas getting harder to find?’, <cite>American Economic Review</cite>, 110(4), pp. 1104–1144. <a href="https://doi.org/10.1257/aer.20180338">doi:10.1257/aer.20180338</a>.</li>
 <li id="ref5">Chugunova, M. et al. (2026) ‘<a href="https://publica-rest.fraunhofer.de/server/api/core/bitstreams/a455e22a-ea30-415b-88db-895017e87d3a/content">Who uses AI in research, and for what? Large-scale survey evidence from Germany</a>’, <cite>Research Policy</cite>, 55, 105381.</li>
+<li id="ref13">Hsieh, C.-T., Hurst, E., Jones, C.I. and Klenow, P.J. (2019) ‘The allocation of talent and U.S. economic growth’, <cite>Econometrica</cite>, 87(5), pp. 1439–1474. <a href="https://doi.org/10.3982/ecta11427">doi:10.3982/ecta11427</a>.</li>
 <li id="ref3">Jones, C.I. (1995) ‘<a href="https://www.jstor.org/stable/2138581">R&amp;D-based models of economic growth</a>’, <cite>Journal of Political Economy</cite>, 103(4), pp. 759–784. <a href="https://doi.org/10.1086/262002">doi:10.1086/262002</a>.</li>
 <li id="ref1">Lyttelton, T., Massenkoff, M. and Wilmers, N. (2026a) <cite><a href="https://www.anthropic.com/research/coding-agents-social-sciences">Coding agents in the social sciences</a></cite>. Anthropic, 27 May, fig. 3.</li>
 <li id="ref4">Lyttelton, T., Massenkoff, M. and Wilmers, N. (2026b) <cite><a href="https://www.anthropic.com/research/social-science-rct">Can coding agents accelerate social science?</a></cite> Anthropic, 7 December.</li>
